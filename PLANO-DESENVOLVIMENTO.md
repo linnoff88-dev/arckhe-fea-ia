@@ -239,7 +239,7 @@ modulos/modulo-XX/exercicios/
 
 **Estrutura:**
 ```
-FEA-IA/
+arckhe-fea-ia/
 ├── README.md                    # Apresentaçêo completa
 ├── PLANO-DESENVOLVIMENTO.md     # Este arquivo
 ├── docs/                        # Documentaçêo original
@@ -337,7 +337,7 @@ FEA-IA/
 ## 📁 ESTRUTURA DE ARQUIVOS ATUAL
 
 ```
-FEA-IA/
+arckhe-fea-ia/
 ├── .bmad-core/                  # Framework BMAD
 ├── docs/
 │   ├── Engenharia de Agentes de IA 2.0.md        (Arquivo principal)

@@ -43,7 +43,7 @@ Progresso: 75% ███████████████░░░░░
 ## 📁 ESTRUTURA DO PROJETO
 
 ```
-FEA-IA/
+arckhe-fea-ia/
 ├── 📋 PLANO-DESENVOLVIMENTO.md       ⭐ Plano completo
 ├── ⚡ STATUS-RAPIDO.md               ⭐ Status atual
 ├── 🚀 INICIO-AQUI.md                 ⭐ Este arquivo

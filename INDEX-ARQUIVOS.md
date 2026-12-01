@@ -56,7 +56,7 @@
 ## 📁 ESTRUTURA DE DIRETÓRIOS
 
 ```
-FEA-IA/
+arckhe-fea-ia/
 │
 ├── 📋 Arquivos de Controle e Navegaçêo
 │   ├── INICIO-AQUI.md                    ⭐ COMECE AQUI

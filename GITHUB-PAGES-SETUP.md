@@ -58,7 +58,7 @@ No seu provedor de domínio, adicione os seguintes registros:
 
 **Registro CNAME:**
 ```
-www  →  linnoff88-dev.github.io
+www  →  https://linnoff88-dev.github.io
 ```
 
 #### 2. Configurar no GitHub
@@ -75,7 +75,7 @@ Aguarde a verificaçêo do DNS (pode levar até 24h).
 ## 📁 Estrutura de Arquivos para GitHub Pages
 
 ```
-FEA-IA/
+arckhe-fea-ia/
 ├── landing-page/              # ← GitHub Pages serve daqui
 │   ├── index.html            # Página principal
 │   ├── css/
@@ -212,7 +212,7 @@ Após configurar GitHub Pages:
 - [Documentaçêo GitHub Pages](https://docs.github.com/pt/pages)
 - [Configurar domínio personalizado](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site)
 - [Jekyll (gerador estático)](https://jekyllrb.com/)
-- [Verificar status do deploy](https://github.com/linnoff88-dev/FEA-IA/deployments)
+- [Verificar status do deploy](https://github.com/linnoff88-dev/arckhe-fea-ia/deployments)
 
 ---
 

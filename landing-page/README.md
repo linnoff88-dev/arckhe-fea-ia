@@ -218,7 +218,7 @@ Contribuições sêo bem-vindas! Ver [CONTRIBUTING.md](../CONTRIBUTING.md)
 ## 📞 Contato
 
 - **GitHub**: https://github.com/linnoff88-dev/FEA-IA
-- **Issues**: https://github.com/linnoff88-dev/FEA-IA/issues
+- **Issues**: https://github.com/linnoff88-dev/arckhe-fea-ia/issues
 - **Email**: linnoff88-dev@gmail.com
 
 ---

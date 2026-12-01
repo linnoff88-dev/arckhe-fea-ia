@@ -293,7 +293,7 @@ DATABASE_URL=sqlite:///app.db
 
 ## 🐛 Reportando Bugs
 
-Antes de reportar um bug, verifique se já nêo existe uma [issue aberta](https://github.com/linnoff88-dev/FEA-IA/issues) sobre o mesmo problema.
+Antes de reportar um bug, verifique se já nêo existe uma [issue aberta](https://github.com/linnoff88-dev/arckhe-fea-ia/issues) sobre o mesmo problema.
 
 ### Template de Bug Report
 
@@ -408,15 +408,15 @@ Este projeto segue nosso [Código de Conduta](CODE_OF_CONDUCT.md). Ao participar
 
 Se tiver dúvidas sobre como contribuir:
 
-- 💬 Abra uma [Discussion](https://github.com/linnoff88-dev/FEA-IA/discussions)
+- 💬 Abra uma [Discussion](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
 - 📧 Envie um email para linnoff88-dev@gmail.com
-- 🐛 Crie uma [Issue](https://github.com/linnoff88-dev/FEA-IA/issues) com a tag `question`
+- 🐛 Crie uma [Issue](https://github.com/linnoff88-dev/arckhe-fea-ia/issues) com a tag `question`
 
 ---
 
 ## 🙏 Agradecimentos
 
-Todo contribuidor é adicionado automaticamente à nossa [lista de contribuidores](https://github.com/linnoff88-dev/FEA-IA/graphs/contributors).
+Todo contribuidor é adicionado automaticamente à nossa [lista de contribuidores](https://github.com/linnoff88-dev/arckhe-fea-ia/graphs/contributors).
 
 **Obrigado por fazer parte desta comunidade! 🎉**
 

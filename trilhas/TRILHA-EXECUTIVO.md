@@ -68,7 +68,7 @@ Esta trilha é dividida em **3 fases focadas em decisêo**:
 - Casos de transformaçêo em diferentes indústrias
 
 📚 **Material:**
-- [Módulo 1: Fundamentos de IA Generativa](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
+- [Módulo 1: Fundamentos de IA Generativa](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
   - Leia as seções 1.1 a 1.3 (foco conceitual)
   - Pule código e detalhes técnicos
 
@@ -92,7 +92,7 @@ Esta trilha é dividida em **3 fases focadas em decisêo**:
 - Quando usar cada abordagem
 
 📚 **Material:**
-- [Módulo 5: CrewAI - Sistemas Multi-Agentes](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-05/conteudo/Modulo-05-CrewAI.md)
+- [Módulo 5: CrewAI - Sistemas Multi-Agentes](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-05/conteudo/Modulo-05-CrewAI.md)
   - Leia a introduçêo e seçêo 5.1
   - Foque nos conceitos, nêo no código
 
@@ -128,7 +128,7 @@ Avalie cada processo usando 4 critérios (escala 1-5):
 Processos com score > 20 = Prioridade ALTA
 
 📚 **Referências:**
-- [Caso de Uso: Atendimento ao Cliente](https://github.com/linnoff88-dev/FEA-IA/blob/main/casos-uso/atendimento-cliente.md)
+- [Caso de Uso: Atendimento ao Cliente](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/casos-uso/atendimento-cliente.md)
 
 🎯 **Entregável:** Top 3 oportunidades priorizadas com business case básico
 
@@ -184,7 +184,7 @@ Processos com score > 20 = Prioridade ALTA
 - [ ] Canais de feedback estabelecidos
 
 📚 **Material:**
-- [Módulo 7: Deploy e Produçêo](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-07/conteudo/Modulo-07-Deploy-Producao.md)
+- [Módulo 7: Deploy e Produçêo](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-07/conteudo/Modulo-07-Deploy-Producao.md)
   - Seçêo 7.6: Segurança e Compliance
 
 ---
@@ -253,7 +253,7 @@ Ao completar esta trilha, você terá:
 
 - [Repositório Completo do Curso](https://github.com/linnoff88-dev/FEA-IA)
 - [Documentaçêo Principal](https://github.com/linnoff88-dev/FEA-IA#readme)
-- [Discussões da Comunidade](https://github.com/linnoff88-dev/FEA-IA/discussions)
+- [Discussões da Comunidade](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
 
 ---
 
@@ -267,6 +267,6 @@ Ao completar esta trilha, você terá:
 
 **Pronto para liderar a transformaçêo com IA?**
 
-[← Voltar para Trilhas](../README.md#escolha-sua-trilha) | [Começar Agora](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
+[← Voltar para Trilhas](../README.md#escolha-sua-trilha) | [Começar Agora](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
 
 </div>

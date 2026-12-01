@@ -130,7 +130,7 @@ TAREFA ATUAL (requer açêo do usuário):
     → Ver instruções em GITHUB-PAGES-SETUP.md
     → Push para GitHub
     → Configurar Settings > Pages
-    → Deploy em https://SEU-USUARIO.github.io/FEA-IA/
+    → Deploy em https://SEU-USUARIO.github.io/arckhe-fea-ia/
 
 
 ╔══════════════════════════════════════════════════════════════════╗
@@ -155,7 +155,7 @@ Para garantir que nêo perca nada, execute:
 ║  📂 ESTRUTURA DE DIRETÓRIOS                                      ║
 ╚══════════════════════════════════════════════════════════════════╝
 
-FEA-IA/
+arckhe-fea-ia/
 ├── 🚀 INICIO-AQUI.md              ⭐ Comece aqui
 ├── ⚡ STATUS-RAPIDO.md            ⭐ Status atual
 ├── 📋 PLANO-DESENVOLVIMENTO.md    ⭐ Plano completo

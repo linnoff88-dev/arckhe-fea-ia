@@ -12,15 +12,15 @@ Escolha seu caminho:
 
 ### Opçêo A: "Quero ENTENDER o que sêo Agentes de IA"
 👉 **Tempo:** 30 minutos
-👉 **Próximo passo:** [Módulo 1: Fundamentos de IA Generativa](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
+👉 **Próximo passo:** [Módulo 1: Fundamentos de IA Generativa](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)
 
 ### Opçêo B: "Quero VER um resultado prático AGORA"
 👉 **Tempo:** 2 horas
-👉 **Próximo passo:** [Caso de Uso: Automaçêo de Atendimento](https://github.com/linnoff88-dev/FEA-IA/blob/main/casos-uso/atendimento-cliente.md)
+👉 **Próximo passo:** [Caso de Uso: Automaçêo de Atendimento](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/casos-uso/atendimento-cliente.md)
 
 ### Opçêo C: "Quero seguir uma trilha completa"
 👉 **Tempo:** Variável (8-60h dependendo da trilha)
-👉 **Próximo passo:** [Escolher Trilha](https://github.com/linnoff88-dev/FEA-IA/tree/main/trilhas)
+👉 **Próximo passo:** [Escolher Trilha](https://github.com/linnoff88-dev/arckhe-fea-ia/tree/main/trilhas)
 
 ---
 
@@ -54,7 +54,7 @@ Responda SIM ou NêO para cada afirmaçêo:
 - [ ] Quero entender aspectos técnicos básicos
 - [ ] Preciso traduzir visêo estratégica em execuçêo
 
-**Se marcou 3-4:** Recomendamos a [**Trilha Empreendedor**](https://github.com/linnoff88-dev/FEA-IA/blob/main/trilhas/TRILHA-EMPREENDEDOR.md) com foco em implementaçêo
+**Se marcou 3-4:** Recomendamos a [**Trilha Empreendedor**](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/trilhas/TRILHA-EMPREENDEDOR.md) com foco em implementaçêo
 
 ---
 
@@ -64,7 +64,7 @@ Responda SIM ou NêO para cada afirmaçêo:
 - [ ] Preciso de profundidade, nêo superficialidade
 - [ ] Vou construir sistemas de IA em produçêo
 
-**Se marcou 3-4:** Comece pelo [**Módulo 1**](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md) e siga todos os 8 módulos sequencialmente
+**Se marcou 3-4:** Comece pelo [**Módulo 1**](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md) e siga todos os 8 módulos sequencialmente
 
 ---
 
@@ -117,11 +117,11 @@ Este curso trabalha com 3 níveis. Identifique o seu:
 Quer ver resultados HOJE? Comece por este:
 
 ### Para Empreendedores/Gestores:
-1. [Automatizar Atendimento ao Cliente](https://github.com/linnoff88-dev/FEA-IA/blob/main/casos-uso/atendimento-cliente.md) - 2h, 🟢
+1. [Automatizar Atendimento ao Cliente](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/casos-uso/atendimento-cliente.md) - 2h, 🟢
 
 ### Para Desenvolvedores:
-1. [Módulo 2: Engenharia de Prompts](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-02/conteudo/Modulo-02-Engenharia-Prompts-Avancada.md) - 6h, 🟡
-2. [Módulo 3: LangChain - Projeto ChatPDF](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-03/conteudo/Modulo-03-LangChain.md) - 10h, 🔴
+1. [Módulo 2: Engenharia de Prompts](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-02/conteudo/Modulo-02-Engenharia-Prompts-Avancada.md) - 6h, 🟡
+2. [Módulo 3: LangChain - Projeto ChatPDF](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-03/conteudo/Modulo-03-LangChain.md) - 10h, 🔴
 
 ---
 
@@ -156,10 +156,10 @@ Cada módulo tem instruções específicas de setup no início.
 Visêo completa do curso → [README Principal](https://github.com/linnoff88-dev/FEA-IA#readme)
 
 ### Trilhas de Aprendizado
-Escolha sua trilha → [Trilha Executivo](https://github.com/linnoff88-dev/FEA-IA/blob/main/trilhas/TRILHA-EXECUTIVO.md) | [Trilha Empreendedor](https://github.com/linnoff88-dev/FEA-IA/blob/main/trilhas/TRILHA-EMPREENDEDOR.md)
+Escolha sua trilha → [Trilha Executivo](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/trilhas/TRILHA-EXECUTIVO.md) | [Trilha Empreendedor](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/trilhas/TRILHA-EMPREENDEDOR.md)
 
 ### Todos os Módulos
-Acesse todos os 8 módulos → [Diretório de Módulos](https://github.com/linnoff88-dev/FEA-IA/tree/main/modulos)
+Acesse todos os 8 módulos → [Diretório de Módulos](https://github.com/linnoff88-dev/arckhe-fea-ia/tree/main/modulos)
 
 ---
 
@@ -171,11 +171,11 @@ Com base no que você leu, escolha AGORA seu próximo passo:
 
 ### Escolha UMA opçêo e clique:
 
-**[🎓 Entender Conceitos - Módulo 1](https://github.com/linnoff88-dev/FEA-IA/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)**
+**[🎓 Entender Conceitos - Módulo 1](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-01/conteudo/Modulo-01-Fundamentos-IA-Generativa.md)**
 
-**[⚡ Ver Resultado Prático Agora](https://github.com/linnoff88-dev/FEA-IA/blob/main/casos-uso/atendimento-cliente.md)**
+**[⚡ Ver Resultado Prático Agora](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/casos-uso/atendimento-cliente.md)**
 
-**[🚀 Escolher Minha Trilha](https://github.com/linnoff88-dev/FEA-IA/tree/main/trilhas)**
+**[🚀 Escolher Minha Trilha](https://github.com/linnoff88-dev/arckhe-fea-ia/tree/main/trilhas)**
 
 </div>
 
@@ -192,8 +192,8 @@ Com base no que você leu, escolha AGORA seu próximo passo:
 
 ## ❓ Precisa de Ajuda?
 
-- 💬 [Discussões no GitHub](https://github.com/linnoff88-dev/FEA-IA/discussions)
-- 🐛 [Reportar Problema](https://github.com/linnoff88-dev/FEA-IA/issues)
+- 💬 [Discussões no GitHub](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
+- 🐛 [Reportar Problema](https://github.com/linnoff88-dev/arckhe-fea-ia/issues)
 - 📧 Email: linnoff88-dev@gmail.com
 
 ---

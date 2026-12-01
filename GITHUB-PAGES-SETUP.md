@@ -28,11 +28,11 @@ Este guia explica como configurar o GitHub Pages para hospedar a landing page do
 
 - O GitHub vai buildar e fazer deploy automaticamente
 - Leva cerca de 1-2 minutos
-- Você verá uma mensagem: "Your site is live at https://linnoff88-dev.github.io/
+- Você verá uma mensagem: "Your site is live at https://linnoff88-dev.github.io/arckhe-fea-ia/
 
 ### Passo 3: Acessar o Site
 
-Acesse: `https://linnoff88-dev.github.io/
+Acesse: `https://linnoff88-dev.github.io/arckhe-fea-ia/
 
 **Pronto! Seu site está no ar! 🎉**
 
@@ -58,7 +58,7 @@ No seu provedor de domínio, adicione os seguintes registros:
 
 **Registro CNAME:**
 ```
-www  →  https://linnoff88-dev.github.io
+www  →  https://linnoff88-dev.github.io/arckhe-fea-ia
 ```
 
 #### 2. Configurar no GitHub
@@ -120,8 +120,8 @@ Edite `landing-page/index.html` e atualize:
 <!-- No <head> do index.html -->
 <meta property="og:title" content="Engenharia de Agentes de IA 2.0">
 <meta property="og:description" content="Curso completo e gratuito de Engenharia de Agentes de IA">
-<meta property="og:image" content="https://linnoff88-dev.github.io/
-<meta property="og:url" content="https://linnoff88-dev.github.io/
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-fea-ia/
+<meta property="og:url" content="https://linnoff88-dev.github.io/arckhe-fea-ia/
 <meta name="twitter:card" content="summary_large_image">
 ```
 
@@ -252,6 +252,6 @@ Crie um arquivo `_redirects` (para Netlify) ou configure no GitHub Pages:
 
 **🎉 Seu curso agora está online e acessível para todo mundo! 🎉**
 
-[Ver Site](https://linnoff88-dev.github.io/ | [Ver Código](https://github.com/linnoff88-dev/FEA-IA)
+[Ver Site](https://linnoff88-dev.github.io/arckhe-fea-ia/ | [Ver Código](https://github.com/linnoff88-dev/FEA-IA)
 
 </div>

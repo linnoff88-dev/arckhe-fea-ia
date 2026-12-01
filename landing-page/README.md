@@ -4,7 +4,7 @@ Landing page responsiva e moderna para o curso de Engenharia de Agentes de IA.
 
 ## 🚀 URL ao Vivo
 
-**Site:** https://linnoff88-dev.github.io/
+**Site:** https://linnoff88-dev.github.io/arckhe-fea-ia/
 
 ---
 
@@ -79,7 +79,7 @@ Esta landing page está configurada para GitHub Pages.
    - Verificar em Actions
 
 3. **Acessar**
-   - https://linnoff88-dev.github.io/
+   - https://linnoff88-dev.github.io/arckhe-fea-ia/
 
 Ver guia completo: [GITHUB-PAGES-SETUP.md](../GITHUB-PAGES-SETUP.md)
 
@@ -227,6 +227,6 @@ Contribuições sêo bem-vindas! Ver [CONTRIBUTING.md](../CONTRIBUTING.md)
 
 **Feito com ❤️ para a comunidade de IA**
 
-[Ver Site](https://linnoff88-dev.github.io/ | [Ver Código](https://github.com/linnoff88-dev/FEA-IA)
+[Ver Site](https://linnoff88-dev.github.io/arckhe-fea-ia/ | [Ver Código](https://github.com/linnoff88-dev/FEA-IA)
 
 </div>

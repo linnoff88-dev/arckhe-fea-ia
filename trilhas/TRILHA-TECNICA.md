@@ -443,7 +443,7 @@ Ao final deste módulo, você vai:
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/linnoff88-dev/FEA-IA.git
+git clone https://github.com/linnoff88-dev/arckhe-fea-ia.git
 cd FEA-IA
 
 # 2. Crie ambiente virtual
@@ -530,8 +530,8 @@ Com esta trilha completa, você está qualificado para:
 
 ## 🔗 Recursos Adicionais
 
-- [Repositório Completo](https://github.com/linnoff88-dev/FEA-IA)
-- [Documentaçêo](https://github.com/linnoff88-dev/FEA-IA#readme)
+- [Repositório Completo](https://github.com/linnoff88-dev/arckhe-fea-ia)
+- [Documentaçêo](https://github.com/linnoff88-dev/arckhe-fea-ia#readme)
 - [Comunidade no GitHub](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
 - [Issues e Suporte](https://github.com/linnoff88-dev/arckhe-fea-ia/issues)
 

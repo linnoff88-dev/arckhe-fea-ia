@@ -400,7 +400,7 @@ R: Sim! ChatGPT e Claude sêo excelentes em português.
 
 - [Módulo 3: LangChain - RAG Completo](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-03/conteudo/Modulo-03-LangChain.md)
 - [Módulo 2: Engenharia de Prompts](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/modulos/modulo-02/conteudo/Modulo-02-Engenharia-Prompts-Avancada.md)
-- [Repositório Completo do Curso](https://github.com/linnoff88-dev/FEA-IA)
+- [Repositório Completo do Curso](https://github.com/linnoff88-dev/arckhe-fea-ia)
 
 ---
 
@@ -410,6 +410,6 @@ R: Sim! ChatGPT e Claude sêo excelentes em português.
 
 [💬 Dúvidas? Pergunte na Comunidade](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
 
-[⬅️ Voltar aos Casos de Uso](./README.md)
+[⬅️ Voltar aos Casos de Uso](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 
 </div>

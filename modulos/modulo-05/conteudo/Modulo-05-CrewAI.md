@@ -6,7 +6,7 @@
 
 ---
 
-![Capa do Módulo 5](../../../imagens-conceituais/modulo5_crewai_multiagent.png)
+![Capa do Módulo 5](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 
 ## Ato 3: A Maestria
 

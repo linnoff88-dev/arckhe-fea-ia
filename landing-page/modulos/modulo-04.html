@@ -1,523 +1,48 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Módulo 4: Agno - Aprenda a construir agentes autônomos com código minimalista e elegante">
-    <title>Módulo 4: Agentes Autônomos com Agno | FEA-IA 2.0</title>
-
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/topics.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <script defer src="../js/app.js"></script>
-
-    <style>
-        .module-hero {
-            padding: 6rem 0 4rem;
-            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
-            color: white;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-
-        .module-breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-        }
-
-        .module-breadcrumb a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .module-breadcrumb a:hover {
-            text-decoration: underline;
-        }
-
-        .module-content-area {
-            padding: 4rem 0;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .module-header-info {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .info-badge {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .module-quote {
-            font-size: 1.25rem;
-            font-style: italic;
-            opacity: 0.95;
-            margin: 2rem 0;
-            padding-left: 1.5rem;
-            border-left: 4px solid rgba(255, 255, 255, 0.5);
-        }
-
-        /* Content Sections */
-        .content-section {
-            margin-bottom: 3rem;
-        }
-
-        .content-section h2 {
-            color: #ec4899;
-            margin-bottom: 1rem;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-
-        .content-section h3 {
-            color: #be185d;
-            margin: 2rem 0 1rem;
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .content-section h4 {
-            color: #333;
-            margin: 1.5rem 0 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        .content-section p {
-            line-height: 1.8;
-            color: #374151;
-            margin-bottom: 1rem;
-        }
-
-        .content-section ul, .content-section ol {
-            margin: 1rem 0;
-            padding-left: 2rem;
-        }
-
-        .content-section li {
-            margin: 0.5rem 0;
-            line-height: 1.8;
-            color: #374151;
-        }
-
-        /* Code blocks */
-        pre {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 1.5rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin: 1.5rem 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            line-height: 1.6;
-        }
-
-        code {
-            background: #f1f5f9;
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            color: #ec4899;
-        }
-
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: #e2e8f0;
-        }
-
-        /* Diagrams & ASCII art */
-        .diagram {
-            background: #f8fafc;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 2px solid #e2e8f0;
-            margin: 1.5rem 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            overflow-x: auto;
-            white-space: pre;
-        }
-
-        /* Info boxes */
-        .info-box {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        .warning-box {
-            background: #fef3c7;
-            border-left: 4px solid #6C67BD;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        .success-box {
-            background: #d1fae5;
-            border-left: 4px solid #10b981;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        /* Comparison table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-        }
-
-        th, td {
-            padding: 0.75rem;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        th {
-            background: #f9fafb;
-            font-weight: 600;
-            color: #111827;
-        }
-
-        tr:hover {
-            background: #f9fafb;
-        }
-
-        /* Project section */
-        .project-section {
-            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
-            padding: 2rem;
-            border-radius: 12px;
-            margin: 3rem 0;
-        }
-
-        .project-section h2 {
-            color: #be185d;
-        }
-
-        /* Navigation buttons */
-        .module-navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 2px solid #e5e7eb;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .nav-button {
-            flex: 1;
-            min-width: 200px;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .nav-button.prev {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .nav-button.next {
-            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
-            color: white;
-        }
-
-        .nav-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .module-hero {
-                padding: 4rem 0 2rem;
-            }
-
-            .module-content-area {
-                padding: 2rem 0;
-            }
-
-            .module-quote {
-                font-size: 1rem;
-            }
-
-            .content-section h2 {
-                font-size: 1.5rem;
-            }
-
-            .content-section h3 {
-                font-size: 1.25rem;
-            }
-
-            pre {
-                padding: 1rem;
-                font-size: 0.75rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Hero Section -->
-    <section class="module-hero">
-        <div class="container">
-            <div class="module-breadcrumb">
-                <a href="../index.html">Início</a>
-                <span>→</span>
-                <span>Módulo 4</span>
-            </div>
-
-            <h1 class="display-1">Módulo 4: Agentes Autônomos com Agno</h1>
-
-            <div class="module-header-info">
-                <div class="info-badge">⏱️ 5 horas</div>
-                <div class="info-badge">📊 Nível: Intermediário</div>
-                <div class="info-badge">🎯 Nível: Aplicaçêo</div>
-                <div class="info-badge">📄 1.687 linhas</div>
-            </div>
-
-            <p class="module-quote">
-                "Simplicidade é a sofisticaçêo máxima." - Leonardo da Vinci
-            </p>
-        </div>
-    </section>
-
-    <!-- Topics Compact Navigation -->
-    <div class="topics-container" id="topics-container">
-        <div class="topics-header">
-            <h3>📚 Conteúdo do Módulo</h3>
-            <button class="topics-toggle" id="topics-toggle" aria-label="Expandir/Recolher tópicos">
-                <span class="toggle-icon">▼</span>
-            </button>
-        </div>
-        <div class="topics-list" id="topics-list">
-            <a href="#cap-4-1" class="topic-item">
-                <span class="topic-icon">🎯</span>
-                <span class="topic-text">Cap 4.1: A Filosofia Agno</span>
-            </a>
-            <a href="#cap-4-2" class="topic-item">
-                <span class="topic-icon">🚀</span>
-                <span class="topic-text">Cap 4.2: Setup e Primeiros Passos</span>
-            </a>
-            <a href="#cap-4-3" class="topic-item">
-                <span class="topic-icon">🔧</span>
-                <span class="topic-text">Cap 4.3: Tools - O Poder das Ferramentas</span>
-            </a>
-            <a href="#cap-4-4" class="topic-item">
-                <span class="topic-icon">🧠</span>
-                <span class="topic-text">Cap 4.4: Memory e Contexto Conversacional</span>
-            </a>
-            <a href="#cap-4-5" class="topic-item">
-                <span class="topic-icon">🔍</span>
-                <span class="topic-text">Cap 4.5: RAG com Agno</span>
-            </a>
-            <a href="#cap-4-6" class="topic-item">
-                <span class="topic-icon">👥</span>
-                <span class="topic-text">Cap 4.6: Sistemas Multi-Agentes</span>
-            </a>
-            <a href="#cap-4-7" class="topic-item">
-                <span class="topic-icon">⚙️</span>
-                <span class="topic-text">Cap 4.7: Configurações e Customizaçêo</span>
-            </a>
-            <a href="#cap-4-8" class="topic-item">
-                <span class="topic-icon">✨</span>
-                <span class="topic-text">Cap 4.8: Best Practices e Padrões</span>
-            </a>
-            <a href="#projeto" class="topic-item">
-                <span class="topic-icon">🚀</span>
-                <span class="topic-text">Projeto Prático: Assistente Pessoal</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <main class="container module-content-area">
-
-        <!-- Introduction -->
-        <section class="content-section">
-            <h2>Ato 2: A Construçêo (Perspectiva Alternativa)</h2>
-            <p class="module-quote">
-                "Você dominou a complexidade da orquestraçêo com LangChain. Agora, vamos explorar a elegância da simplicidade. Agno nos convida a pensar de forma diferente sobre a construçêo de agentes, focando em um design minimalista e em um fluxo de trabalho intuitivo. É a prova de que o poder nêo precisa vir da complexidade."
-            </p>
-
-            <p>Depois de mergulhar na vastidêo de opções do LangChain, <strong>Agno surge como um contraponto refrescante</strong>. Criado com a filosofia de ser "<strong>painfully simple</strong>" (dolorosamente simples), este framework open-source foca em fazer uma coisa e fazê-la excepcionalmente bem: <strong>criar agentes de IA autônomos</strong>.</p>
-
-            <p>Neste módulo, vamos aprender:</p>
-            <ul>
-                <li>A filosofia e princípios de design do Agno</li>
-                <li>Como criar agentes com código minimalista</li>
-                <li>Padrões avançados (RAG, Memory, Multi-Agent)</li>
-                <li>Quando escolher Agno vs LangChain</li>
-                <li>Best practices para produçêo</li>
-            </ul>
-        </section>
-
-        <!-- Chapter 4.1 -->
-        <section id="cap-4-1" class="content-section">
-            <h2>Capítulo 4.1: A Filosofia Agno</h2>
-
-            <h3>O Problema da Complexidade</h3>
-            <p>Após trabalhar com LangChain, você pode ter experimentado:</p>
-
-            <p><strong>Desafios Comuns:</strong></p>
-            <ul>
-                <li>🤯 <strong>Curva de aprendizado íngreme:</strong> Dezenas de classes e abstrações</li>
-                <li>🍝 <strong>"Spaghetti code":</strong> Chains aninhadas difíceis de debugar</li>
-                <li>🐛 <strong>Debugging complexo:</strong> Rastrear erros através de múltiplas camadas</li>
-                <li>📚 <strong>Documentaçêo fragmentada:</strong> Muitas opções, pouca clareza</li>
-                <li>⏰ <strong>Time to hello world:</strong> Horas para entender o básico</li>
-            </ul>
-
-            <h3>A Soluçêo Agno</h3>
-            <p>Agno foi criado para resolver exatamente esses pontos de dor:</p>
-
-            <p><strong>Mesmo agente em Agno:</strong></p>
-            <pre><code>from agno import Agent
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="Módulo 4: Agno - Aprenda a construir agentes autônomos com código minimalista e elegante"> <title>Módulo 4: Agentes Autônomos com Agno | FEA-IA 2.0</title> <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"> <link rel="stylesheet" href="../css/styles.css"> <link rel="stylesheet" href="../css/topics.css"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script defer="defer" src="../js/app.js"></script> <style>.module-hero{padding:6rem 0 4rem;background:linear-gradient(135deg,#ec4899 0,#be185d 100%);color:#fff}.module-breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.875rem;margin-bottom:1rem;opacity:.9}.module-breadcrumb a{color:#fff;text-decoration:none}.module-breadcrumb a:hover{text-decoration:underline}.module-content-area{padding:4rem 0;max-width:900px;margin:0 auto}.module-header-info{display:flex;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}.info-badge{background:rgba(255,255,255,.2);padding:.5rem 1rem;border-radius:8px;font-size:.875rem;backdrop-filter:blur(10px)}.module-quote{font-size:1.25rem;font-style:italic;opacity:.95;margin:2rem 0;padding-left:1.5rem;border-left:4px solid rgba(255,255,255,.5)}.content-section{margin-bottom:3rem}.content-section h2{color:#ec4899;margin-bottom:1rem;font-size:2rem;font-weight:700}.content-section h3{color:#be185d;margin:2rem 0 1rem;font-size:1.5rem;font-weight:600}.content-section h4{color:#333;margin:1.5rem 0 .75rem;font-size:1.25rem;font-weight:600}.content-section p{line-height:1.8;color:#374151;margin-bottom:1rem}.content-section ol,.content-section ul{margin:1rem 0;padding-left:2rem}.content-section li{margin:.5rem 0;line-height:1.8;color:#374151}pre{background:#1e293b;color:#e2e8f0;padding:1.5rem;border-radius:8px;overflow-x:auto;margin:1.5rem 0;font-family:'Courier New',monospace;font-size:.875rem;line-height:1.6}code{background:#f1f5f9;padding:.2rem .4rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.875rem;color:#ec4899}pre code{background:0 0;padding:0;color:#e2e8f0}.diagram{background:#f8fafc;padding:1.5rem;border-radius:8px;border:2px solid #e2e8f0;margin:1.5rem 0;font-family:'Courier New',monospace;font-size:.875rem;overflow-x:auto;white-space:pre}.info-box{background:#eff6ff;border-left:4px solid #3b82f6;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}.warning-box{background:#fef3c7;border-left:4px solid #6c67bd;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}.success-box{background:#d1fae5;border-left:4px solid #10b981;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}table{width:100%;border-collapse:collapse;margin:1.5rem 0}td,th{padding:.75rem;text-align:left;border-bottom:1px solid #e5e7eb}th{background:#f9fafb;font-weight:600;color:#111827}tr:hover{background:#f9fafb}.project-section{background:linear-gradient(135deg,#fce7f3 0,#fbcfe8 100%);padding:2rem;border-radius:12px;margin:3rem 0}.project-section h2{color:#be185d}.module-navigation{display:flex;justify-content:space-between;margin-top:4rem;padding-top:2rem;border-top:2px solid #e5e7eb;gap:1rem;flex-wrap:wrap}.nav-button{flex:1;min-width:200px;padding:1rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600;transition:all .3s ease;text-align:center}.nav-button.prev{background:#f3f4f6;color:#374151}.nav-button.next{background:linear-gradient(135deg,#ec4899 0,#be185d 100%);color:#fff}.nav-button:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}@media (max-width:768px){.module-hero{padding:4rem 0 2rem}.module-content-area{padding:2rem 0}.module-quote{font-size:1rem}.content-section h2{font-size:1.5rem}.content-section h3{font-size:1.25rem}pre{padding:1rem;font-size:.75rem}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <section class="module-hero"> <div class="container"> <div class="module-breadcrumb"> <a href="../index.html">Início</a> <span>→</span> <span>Módulo 4</span> </div> <h1 class="display-1">Módulo 4: Agentes Autônomos com Agno</h1> <div class="module-header-info"> <div class="info-badge">⏱️ 5 horas</div> <div class="info-badge">📊 Nível: Intermediário</div> <div class="info-badge">🎯 Nível: Aplicação</div> <div class="info-badge">📄 1.687 linhas</div> </div> <p class="module-quote"> "Simplicidade é a sofisticação máxima." - Leonardo da Vinci </p> </div> </section> <div class="topics-container" id="topics-container"> <div class="topics-header"> <h3>📚 Conteúdo do Módulo</h3> <button class="topics-toggle" id="topics-toggle" aria-label="Expandir/Recolher tópicos"> <span class="toggle-icon">▼</span> </button> </div> <div class="topics-list" id="topics-list"> <a href="#cap-4-1" class="topic-item"> <span class="topic-icon">🎯</span> <span class="topic-text">Cap 4.1: A Filosofia Agno</span> </a> <a href="#cap-4-2" class="topic-item"> <span class="topic-icon">🚀</span> <span class="topic-text">Cap 4.2: Setup e Primeiros Passos</span> </a> <a href="#cap-4-3" class="topic-item"> <span class="topic-icon">🔧</span> <span class="topic-text">Cap 4.3: Tools - O Poder das Ferramentas</span> </a> <a href="#cap-4-4" class="topic-item"> <span class="topic-icon">🧠</span> <span class="topic-text">Cap 4.4: Memory e Contexto Conversacional</span> </a> <a href="#cap-4-5" class="topic-item"> <span class="topic-icon">🔍</span> <span class="topic-text">Cap 4.5: RAG com Agno</span> </a> <a href="#cap-4-6" class="topic-item"> <span class="topic-icon">👥</span> <span class="topic-text">Cap 4.6: Sistemas Multi-Agentes</span> </a> <a href="#cap-4-7" class="topic-item"> <span class="topic-icon">⚙️</span> <span class="topic-text">Cap 4.7: Configurações e Customização</span> </a> <a href="#cap-4-8" class="topic-item"> <span class="topic-icon">✨</span> <span class="topic-text">Cap 4.8: Best Practices e Padrões</span> </a> <a href="#projeto" class="topic-item"> <span class="topic-icon">🚀</span> <span class="topic-text">Projeto Prático: Assistente Pessoal</span> </a> </div> </div> <main class="container module-content-area"> <section class="content-section"> <h2>Ato 2: A Construção (Perspectiva Alternativa)</h2> <p class="module-quote"> "Você dominou a complexidade da orquestração com LangChain. Agora, vamos explorar a elegância da simplicidade. Agno nos convida a pensar de forma diferente sobre a construção de agentes, focando em um design minimalista e em um fluxo de trabalho intuitivo. É a prova de que o poder não precisa vir da complexidade." </p> <p>Depois de mergulhar na vastidão de opções do LangChain, <strong>Agno surge como um contraponto refrescante</strong>. Criado com a filosofia de ser "<strong>painfully simple</strong>" (dolorosamente simples), este framework open-source foca em fazer uma coisa e fazê-la excepcionalmente bem: <strong>criar agentes de IA autônomos</strong>.</p> <p>Neste módulo, vamos aprender:</p> <ul> <li>A filosofia e princípios de design do Agno</li> <li>Como criar agentes com código minimalista</li> <li>Padrões avançados (RAG, Memory, Multi-Agent)</li> <li>Quando escolher Agno vs LangChain</li> <li>Best practices para produção</li> </ul> </section> <section id="cap-4-1" class="content-section"> <h2>Capítulo 4.1: A Filosofia Agno</h2> <h3>O Problema da Complexidade</h3> <p>Após trabalhar com LangChain, você pode ter experimentado:</p> <p><strong>Desafios Comuns:</strong></p> <ul> <li>🤯 <strong>Curva de aprendizado íngreme:</strong> Dezenas de classes e abstrações</li> <li>🍝 <strong>"Spaghetti code":</strong> Chains aninhadas difíceis de debugar</li> <li>🐛 <strong>Debugging complexo:</strong> Rastrear erros através de múltiplas camadas</li> <li>📚 <strong>Documentação fragmentada:</strong> Muitas opções, pouca clareza</li> <li>⏰ <strong>Time to hello world:</strong> Horas para entender o básico</li> </ul> <h3>A Solução Agno</h3> <p>Agno foi criado para resolver exatamente esses pontos de dor:</p> <p><strong>Mesmo agente em Agno:</strong></p> <pre><code>from agno import Agent
 
 @tool
 def my_tool(input: str) -> str:
-    """Descriçêo da ferramenta"""
+    """Descrição da ferramenta"""
     return result
 
 agent = Agent(tools=[my_tool])
-agent.run("Pergunta")  # Pronto!</code></pre>
-
-            <div class="success-box">
-                <strong>3 linhas vs 30+ linhas.</strong> 🎯
-            </div>
-
-            <h3>Os 3 Pilares da Filosofia Agno</h3>
-
-            <h4>1. Simplicidade Extrema</h4>
-            <div class="info-box">
-                <strong>PRINCÍPIO:</strong> Se você precisa consultar a documentaçêo para fazer algo básico, o design falhou.
-            </div>
-
-            <p><strong>Manifesto:</strong></p>
-            <ul>
-                <li>Código linear e direto</li>
-                <li>Zero abstrações desnecessárias</li>
-                <li>API intuitiva e previsível</li>
-                <li>Menos é mais</li>
-            </ul>
-
-            <h4>2. Foco no Agente</h4>
-            <div class="info-box">
-                <strong>PRINCÍPIO:</strong> Agno faz UMA coisa excepcional bem: Agentes autônomos com ferramentas.
-            </div>
-
-            <p><strong>Foca em:</strong></p>
-            <ul>
-                <li>✅ Agentes que tomam decisões</li>
-                <li>✅ Agentes que usam ferramentas</li>
-                <li>✅ Agentes que colaboram</li>
-                <li>✅ Simplicidade de debugging</li>
-            </ul>
-
-            <h4>3. Transparência Total</h4>
-            <div class="info-box">
-                <strong>PRINCÍPIO:</strong> Você deve saber exatamente o que o agente está pensando em cada etapa.
-            </div>
-
-            <p><strong>Logging claro e automático:</strong></p>
-            <pre><code>[Agent] Thinking: Preciso buscar informações sobre Python
+agent.run("Pergunta")  # Pronto!</code></pre> <div class="success-box"> <strong>3 linhas vs 30+ linhas.</strong> 🎯 </div> <h3>Os 3 Pilares da Filosofia Agno</h3> <h4>1. Simplicidade Extrema</h4> <div class="info-box"> <strong>PRINCÍPIO:</strong> Se você precisa consultar a documentação para fazer algo básico, o design falhou. </div> <p><strong>Manifesto:</strong></p> <ul> <li>Código linear e direto</li> <li>Zero abstrações desnecessárias</li> <li>API intuitiva e previsível</li> <li>Menos é mais</li> </ul> <h4>2. Foco no Agente</h4> <div class="info-box"> <strong>PRINCÍPIO:</strong> Agno faz UMA coisa excepcional bem: Agentes autônomos com ferramentas. </div> <p><strong>Foca em:</strong></p> <ul> <li>✅ Agentes que tomam decisões</li> <li>✅ Agentes que usam ferramentas</li> <li>✅ Agentes que colaboram</li> <li>✅ Simplicidade de debugging</li> </ul> <h4>3. Transparência Total</h4> <div class="info-box"> <strong>PRINCÍPIO:</strong> Você deve saber exatamente o que o agente está pensando em cada etapa. </div> <p><strong>Logging claro e automático:</strong></p> <pre><code>[Agent] Thinking: Preciso buscar informações sobre Python
 [Agent] Action: search_web
 [Agent] Action Input: "Python programming language"
 [Agent] Observation: Python is a high-level...
-[Agent] Thinking: Agora tenho a informaçêo
-[Agent] Final Answer: Python is...</code></pre>
-
-            <h3>Comparaçêo Direta: Agno vs LangChain</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Aspecto</th>
-                        <th>LangChain</th>
-                        <th>Agno</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Filosofia</strong></td>
-                        <td>Framework abrangente</td>
-                        <td>Framework focado</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Curva de Aprendizado</strong></td>
-                        <td>Íngreme (dias/semanas)</td>
-                        <td>Suave (horas)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Linhas de Código</strong></td>
-                        <td>Muitas (~50-100 para agente)</td>
-                        <td>Poucas (~10-20)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Debugging</strong></td>
-                        <td>Complexo, múltiplas camadas</td>
-                        <td>Simples, linear</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Flexibilidade</strong></td>
-                        <td>Muito alta</td>
-                        <td>Moderada</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Performance</strong></td>
-                        <td>Boa</td>
-                        <td>Excelente (menos overhead)</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>Quando Usar Cada Um?</h3>
-
-            <p><strong>Use LangChain quando:</strong></p>
-            <ul>
-                <li>Precisa de integrações com tudo</li>
-                <li>Projeto complexo de processamento de dados</li>
-                <li>Pipelines avançados de transformaçêo</li>
-                <li>Time grande com tempo para aprender</li>
-            </ul>
-
-            <p><strong>Use Agno quando:</strong></p>
-            <ul>
-                <li>Foco principal é agentes autônomos</li>
-                <li>Prototipagem rápida</li>
-                <li>Clareza e manutenibilidade sêo prioridades</li>
-                <li>Time pequeno ou solo developer</li>
-                <li>Deadline apertado</li>
-            </ul>
-        </section>
-
-        <!-- Chapter 4.2 -->
-        <section id="cap-4-2" class="content-section">
-            <h2>Capítulo 4.2: Setup e Primeiros Passos</h2>
-
-            <h3>Instalaçêo</h3>
-            <pre><code># Instalaçêo básica
+[Agent] Thinking: Agora tenho a informação
+[Agent] Final Answer: Python is...</code></pre> <h3>Comparação Direta: Agno vs LangChain</h3> <table> <thead> <tr> <th>Aspecto</th> <th>LangChain</th> <th>Agno</th> </tr> </thead> <tbody> <tr> <td><strong>Filosofia</strong></td> <td>Framework abrangente</td> <td>Framework focado</td> </tr> <tr> <td><strong>Curva de Aprendizado</strong></td> <td>Íngreme (dias/semanas)</td> <td>Suave (horas)</td> </tr> <tr> <td><strong>Linhas de Código</strong></td> <td>Muitas (~50-100 para agente)</td> <td>Poucas (~10-20)</td> </tr> <tr> <td><strong>Debugging</strong></td> <td>Complexo, múltiplas camadas</td> <td>Simples, linear</td> </tr> <tr> <td><strong>Flexibilidade</strong></td> <td>Muito alta</td> <td>Moderada</td> </tr> <tr> <td><strong>Performance</strong></td> <td>Boa</td> <td>Excelente (menos overhead)</td> </tr> </tbody> </table> <h3>Quando Usar Cada Um?</h3> <p><strong>Use LangChain quando:</strong></p> <ul> <li>Precisa de integrações com tudo</li> <li>Projeto complexo de processamento de dados</li> <li>Pipelines avançados de transformação</li> <li>Time grande com tempo para aprender</li> </ul> <p><strong>Use Agno quando:</strong></p> <ul> <li>Foco principal é agentes autônomos</li> <li>Prototipagem rápida</li> <li>Clareza e manutenibilidade são prioridades</li> <li>Time pequeno ou solo developer</li> <li>Deadline apertado</li> </ul> </section> <section id="cap-4-2" class="content-section"> <h2>Capítulo 4.2: Setup e Primeiros Passos</h2> <h3>Instalação</h3> <pre><code># Instalação básica
 pip install agno
 
 # Com OpenAI
@@ -527,20 +52,14 @@ pip install "agno[openai]"
 pip install "agno[anthropic]"
 
 # Completo
-pip install "agno[all]"</code></pre>
+pip install "agno[all]"</code></pre> <h3>Configuração de API Keys</h3> <pre><code>import os
 
-            <h3>Configuraçêo de API Keys</h3>
-            <pre><code>import os
-
-# Opçêo 1: Variável de ambiente
+# Opção 1: Variável de ambiente
 os.environ["OPENAI_API_KEY"] = "sk-..."
 
-# Opçêo 2: .env file (recomendado)
+# Opção 2: .env file (recomendado)
 from dotenv import load_dotenv
-load_dotenv()</code></pre>
-
-            <h3>Hello World: Seu Primeiro Agente</h3>
-            <pre><code>from agno import Agent, tool
+load_dotenv()</code></pre> <h3>Hello World: Seu Primeiro Agente</h3> <pre><code>from agno import Agent, tool
 
 @tool
 def get_weather(city: str) -> str:
@@ -550,7 +69,7 @@ def get_weather(city: str) -> str:
     Args:
         city: Nome da cidade
     """
-    # Simulaçêo (na prática, chamar API de clima)
+    # Simulação (na prática, chamar API de clima)
     return f"O clima em {city} está ensolarado, 25°C"
 
 # Criar agente
@@ -561,70 +80,40 @@ agent = Agent(
 )
 
 # Executar
-result = agent.run("Como está o tempo em Sêo Paulo?")
-print(result)</code></pre>
-
-            <div class="success-box">
-                <strong>Saída:</strong><br>
-                <pre>[Agent] Thinking: Preciso verificar o clima em Sêo Paulo
+result = agent.run("Como está o tempo em São Paulo?")
+print(result)</code></pre> <div class="success-box"> <strong>Saída:</strong><br> <pre>[Agent] Thinking: Preciso verificar o clima em São Paulo
 [Agent] Action: get_weather
-[Agent] Action Input: Sêo Paulo
-[Agent] Observation: O clima em Sêo Paulo está ensolarado, 25°C
-[Agent] Thinking: Tenho a informaçêo necessária
-[Agent] Final Answer: O clima em Sêo Paulo está ensolarado com 25°C.</pre>
-            </div>
-
-            <h3>Anatomia de um Tool</h3>
-            <pre><code>@tool  # Decorator obrigatório
-def nome_da_funcao(parametro: tipo) -> tipo:  # Type hints sêo importantes!
+[Agent] Action Input: São Paulo
+[Agent] Observation: O clima em São Paulo está ensolarado, 25°C
+[Agent] Thinking: Tenho a informação necessária
+[Agent] Final Answer: O clima em São Paulo está ensolarado com 25°C.</pre> </div> <h3>Anatomia de um Tool</h3> <pre><code>@tool  # Decorator obrigatório
+def nome_da_funcao(parametro: tipo) -> tipo:  # Type hints são importantes!
     """
-    Descriçêo clara e concisa do que a ferramenta faz.
+    Descrição clara e concisa do que a ferramenta faz.
 
-    O LLM usa esta descriçêo para decidir quando usar a tool.
+    O LLM usa esta descrição para decidir quando usar a tool.
     Seja específico e objetivo.
 
     Args:
-        parametro: Descriçêo do parâmetro
+        parametro: Descrição do parâmetro
 
     Returns:
-        Descriçêo do retorno
+        Descrição do retorno
     """
-    # Implementaçêo
-    return resultado</code></pre>
-
-            <p><strong>Regras de Ouro:</strong></p>
-            <ol>
-                <li>✅ <strong>Sempre use type hints</strong> - Agno valida tipos</li>
-                <li>✅ <strong>Docstring detalhada</strong> - É a "interface" para o LLM</li>
-                <li>✅ <strong>Nome descritivo</strong> - <code>get_weather</code> > <code>tool1</code></li>
-                <li>✅ <strong>Uma responsabilidade</strong> - Cada tool faz UMA coisa</li>
-                <li>✅ <strong>Retorno sempre string</strong> - LLMs entendem texto</li>
-            </ol>
-        </section>
-
-        <!-- Chapter 4.3 -->
-        <section id="cap-4-3" class="content-section">
-            <h2>Capítulo 4.3: Tools - O Poder das Ferramentas</h2>
-
-            <h3>Tools Básicas</h3>
-
-            <h4>1. Tool de Cálculo</h4>
-            <pre><code>@tool
+    # Implementação
+    return resultado</code></pre> <p><strong>Regras de Ouro:</strong></p> <ol> <li>✅ <strong>Sempre use type hints</strong> - Agno valida tipos</li> <li>✅ <strong>Docstring detalhada</strong> - É a "interface" para o LLM</li> <li>✅ <strong>Nome descritivo</strong> - <code>get_weather</code> > <code>tool1</code></li> <li>✅ <strong>Uma responsabilidade</strong> - Cada tool faz UMA coisa</li> <li>✅ <strong>Retorno sempre string</strong> - LLMs entendem texto</li> </ol> </section> <section id="cap-4-3" class="content-section"> <h2>Capítulo 4.3: Tools - O Poder das Ferramentas</h2> <h3>Tools Básicas</h3> <h4>1. Tool de Cálculo</h4> <pre><code>@tool
 def calculator(expression: str) -> str:
     """
     Calcula expressões matemáticas.
 
     Args:
-        expression: Expressêo matemática (ex: "2 + 2", "10 * 5")
+        expression: Expressão matemática (ex: "2 + 2", "10 * 5")
     """
     try:
         result = eval(expression)
         return f"Resultado: {result}"
     except Exception as e:
-        return f"Erro ao calcular: {str(e)}"</code></pre>
-
-            <h4>2. Tool com API Externa</h4>
-            <pre><code>import requests
+        return f"Erro ao calcular: {str(e)}"</code></pre> <h4>2. Tool com API Externa</h4> <pre><code>import requests
 
 @tool
 def get_exchange_rate(from_currency: str, to_currency: str) -> str:
@@ -644,10 +133,7 @@ def get_exchange_rate(from_currency: str, to_currency: str) -> str:
         return f"1 {from_currency} = {rate} {to_currency}"
 
     except Exception as e:
-        return f"Erro ao buscar taxa: {str(e)}"</code></pre>
-
-            <h4>3. Tool com Estado (Database)</h4>
-            <pre><code># Simular banco de dados em memória
+        return f"Erro ao buscar taxa: {str(e)}"</code></pre> <h4>3. Tool com Estado (Database)</h4> <pre><code># Simular banco de dados em memória
 TASKS_DB = []
 
 @tool
@@ -656,7 +142,7 @@ def add_task(task: str) -> str:
     Adiciona uma nova tarefa à lista.
 
     Args:
-        task: Descriçêo da tarefa a adicionar
+        task: Descrição da tarefa a adicionar
     """
     TASKS_DB.append(task)
     return f"✓ Tarefa adicionada: '{task}'. Total: {len(TASKS_DB)} tarefas."
@@ -670,10 +156,7 @@ def list_tasks() -> str:
         return "Nenhuma tarefa pendente."
 
     tasks_list = "\n".join([f"{i+1}. {task}" for i, task in enumerate(TASKS_DB)])
-    return f"Tarefas pendentes:\n{tasks_list}"</code></pre>
-
-            <h3>Agente com Múltiplas Tools</h3>
-            <pre><code>from agno import Agent
+    return f"Tarefas pendentes:\n{tasks_list}"</code></pre> <h3>Agente com Múltiplas Tools</h3> <pre><code>from agno import Agent
 
 # Criar agente assistente completo
 assistant = Agent(
@@ -694,15 +177,7 @@ responses = [
     assistant.run("Qual é 25 * 17?"),
     assistant.run("Adicione 'Comprar leite' às minhas tarefas"),
     assistant.run("Quanto vale 1 dólar em reais?"),
-]</code></pre>
-        </section>
-
-        <!-- Chapter 4.4 -->
-        <section id="cap-4-4" class="content-section">
-            <h2>Capítulo 4.4: Memory e Contexto Conversacional</h2>
-
-            <h3>Memory Simples</h3>
-            <pre><code>from agno import Agent
+]</code></pre> </section> <section id="cap-4-4" class="content-section"> <h2>Capítulo 4.4: Memory e Contexto Conversacional</h2> <h3>Memory Simples</h3> <pre><code>from agno import Agent
 
 # Ativar memória com uma linha
 agent = Agent(
@@ -711,11 +186,8 @@ agent = Agent(
 )
 
 # Conversa com contexto
-agent.run("Meu nome é Joêo")
-agent.run("Qual é meu nome?")  # Lembra: "Seu nome é Joêo"</code></pre>
-
-            <h3>Memory Configurada</h3>
-            <pre><code>from agno import Agent
+agent.run("Meu nome é João")
+agent.run("Qual é meu nome?")  # Lembra: "Seu nome é João"</code></pre> <h3>Memory Configurada</h3> <pre><code>from agno import Agent
 from agno.memory import ConversationMemory
 
 # Memória customizada
@@ -727,10 +199,7 @@ memory = ConversationMemory(
 agent = Agent(
     tools=[...],
     memory=memory
-)</code></pre>
-
-            <h3>Memory Persistente (Storage)</h3>
-            <pre><code>from agno import Agent
+)</code></pre> <h3>Memory Persistente (Storage)</h3> <pre><code>from agno import Agent
 from agno.storage import FileStorage
 
 # Salvar histórico em arquivo
@@ -742,10 +211,7 @@ agent = Agent(
     storage=storage
 )
 
-# Histórico persiste entre execuções</code></pre>
-
-            <h3>Memory com Database (SQLite)</h3>
-            <pre><code>from agno import Agent
+# Histórico persiste entre execuções</code></pre> <h3>Memory com Database (SQLite)</h3> <pre><code>from agno import Agent
 from agno.storage import SQLStorage
 
 # Usar SQLite para persistência
@@ -758,17 +224,7 @@ agent = Agent(
     tools=[...],
     memory=True,
     storage=storage
-)</code></pre>
-        </section>
-
-        <!-- Chapter 4.5 -->
-        <section id="cap-4-5" class="content-section">
-            <h2>Capítulo 4.5: RAG (Retrieval-Augmented Generation) com Agno</h2>
-
-            <h3>Abordagem 1: RAG como Tool</h3>
-            <p>A forma mais simples de fazer RAG em Agno é criar uma tool que consulta seu conhecimento base:</p>
-
-            <pre><code>from agno import Agent, tool
+)</code></pre> </section> <section id="cap-4-5" class="content-section"> <h2>Capítulo 4.5: RAG (Retrieval-Augmented Generation) com Agno</h2> <h3>Abordagem 1: RAG como Tool</h3> <p>A forma mais simples de fazer RAG em Agno é criar uma tool que consulta seu conhecimento base:</p> <pre><code>from agno import Agent, tool
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -777,7 +233,7 @@ from sentence_transformers import SentenceTransformer
 model = SentenceTransformer('all-MiniLM-L6-v2')
 
 documents = [
-    "Python é uma linguagem de programaçêo de alto nível.",
+    "Python é uma linguagem de programação de alto nível.",
     "JavaScript é usado para desenvolvimento web.",
     "SQL é usado para consultar bancos de dados.",
 ]
@@ -806,10 +262,7 @@ rag_agent = Agent(
     name="Assistente Técnico",
     tools=[search_knowledge_base],
     model="gpt-4"
-)</code></pre>
-
-            <h3>Abordagem 2: RAG com Documentos Reais</h3>
-            <pre><code>from langchain_community.document_loaders import PyPDFLoader
+)</code></pre> <h3>Abordagem 2: RAG com Documentos Reais</h3> <pre><code>from langchain_community.document_loaders import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
@@ -845,17 +298,7 @@ def query_product_manual(question: str) -> str:
     )
     docs = vs.similarity_search(question, k=3)
     context = "\n\n".join([doc.page_content for doc in docs])
-    return context</code></pre>
-        </section>
-
-        <!-- Chapter 4.6 -->
-        <section id="cap-4-6" class="content-section">
-            <h2>Capítulo 4.6: Sistemas Multi-Agentes</h2>
-
-            <h3>Padrêo 1: Agente como Tool</h3>
-            <p>A abordagem mais simples: um agente pode usar outro agente como tool.</p>
-
-            <pre><code>from agno import Agent, tool
+    return context</code></pre> </section> <section id="cap-4-6" class="content-section"> <h2>Capítulo 4.6: Sistemas Multi-Agentes</h2> <h3>Padrão 1: Agente como Tool</h3> <p>A abordagem mais simples: um agente pode usar outro agente como tool.</p> <pre><code>from agno import Agent, tool
 
 # Agentes Especialistas
 researcher = Agent(
@@ -891,10 +334,7 @@ manager = Agent(
     name="Gerente de Conteúdo",
     tools=[research, write_article],
     model="gpt-4"
-)</code></pre>
-
-            <h3>Padrêo 2: Pipeline de Agentes</h3>
-            <pre><code>class AgentPipeline:
+)</code></pre> <h3>Padrão 2: Pipeline de Agentes</h3> <pre><code>class AgentPipeline:
     """Pipeline sequencial de agentes"""
 
     def __init__(self, agents: list):
@@ -916,10 +356,7 @@ pipeline = AgentPipeline([
     Agent(name="Revisor", ...)
 ])
 
-final_result = pipeline.run("Pesquise sobre IA")</code></pre>
-
-            <h3>Padrêo 3: Collaborative Agents</h3>
-            <pre><code>class CollaborativeAgents:
+final_result = pipeline.run("Pesquise sobre IA")</code></pre> <h3>Padrão 3: Collaborative Agents</h3> <pre><code>class CollaborativeAgents:
     """Múltiplos agentes colaborando em paralelo"""
 
     def __init__(self, agents: dict):
@@ -939,29 +376,21 @@ team = CollaborativeAgents({
     "Analista Financeiro": Agent(...)
 })
 
-results = team.run("Avalie lançar produto de IA no Brasil")</code></pre>
-        </section>
-
-        <!-- Chapter 4.7 -->
-        <section id="cap-4-7" class="content-section">
-            <h2>Capítulo 4.7: Configurações e Customizaçêo</h2>
-
-            <h3>Configurando o Agente</h3>
-            <pre><code>from agno import Agent
+results = team.run("Avalie lançar produto de IA no Brasil")</code></pre> </section> <section id="cap-4-7" class="content-section"> <h2>Capítulo 4.7: Configurações e Customização</h2> <h3>Configurando o Agente</h3> <pre><code>from agno import Agent
 
 agent = Agent(
     # Identidade
     name="Assistente Executivo",
-    description="Especialista em produtividade e gestêo",
+    description="Especialista em produtividade e gestão",
 
     # Comportamento
     instructions="""
     Você é um assistente executivo altamente organizado.
 
     Suas prioridades:
-    1. Precisêo sobre velocidade
+    1. Precisão sobre velocidade
     2. Proatividade
-    3. Comunicaçêo clara e profissional
+    3. Comunicação clara e profissional
     """,
 
     # Modelo e parâmetros
@@ -981,10 +410,7 @@ agent = Agent(
     # Limites de segurança
     max_iterations=10,
     timeout=60,  # segundos
-)</code></pre>
-
-            <h3>System Prompts Avançados</h3>
-            <pre><code>agent = Agent(
+)</code></pre> <h3>System Prompts Avançados</h3> <pre><code>agent = Agent(
     instructions="""
     # IDENTIDADE
     Você é Alex, um assistente de pesquisa acadêmica.
@@ -1002,39 +428,12 @@ agent = Agent(
 
     # RESTRIÇÕES
     - NUNCA invente citações
-    - SEMPRE indique quando informaçêo é incerta
+    - SEMPRE indique quando informação é incerta
     - Admita limitações quando apropriado
     """,
     tools=[...],
     model="gpt-4"
-)</code></pre>
-        </section>
-
-        <!-- Chapter 4.8 -->
-        <section id="cap-4-8" class="content-section">
-            <h2>Capítulo 4.8: Best Practices e Padrões</h2>
-
-            <h3>1. Estrutura de Projeto</h3>
-            <div class="diagram">meu-projeto/
-├── agents/
-│   ├── __init__.py
-│   ├── researcher_agent.py
-│   ├── writer_agent.py
-│   └── manager_agent.py
-├── tools/
-│   ├── __init__.py
-│   ├── web_tools.py
-│   └── database_tools.py
-├── config/
-│   ├── settings.py
-│   └── prompts.py
-├── storage/
-│   └── agent_memory.db
-├── main.py
-└── requirements.txt</div>
-
-            <h3>2. Factory Pattern para Agentes</h3>
-            <pre><code>from agno import Agent
+)</code></pre> </section> <section id="cap-4-8" class="content-section"> <h2>Capítulo 4.8: Best Practices e Padrões</h2> <h3>1. Estrutura de Projeto</h3> <div class="diagram">meu-projeto/ ├── agents/ │ ├── __init__.py │ ├── researcher_agent.py │ ├── writer_agent.py │ └── manager_agent.py ├── tools/ │ ├── __init__.py │ ├── web_tools.py │ └── database_tools.py ├── config/ │ ├── settings.py │ └── prompts.py ├── storage/ │ └── agent_memory.db ├── main.py └── requirements.txt</div> <h3>2. Factory Pattern para Agentes</h3> <pre><code>from agno import Agent
 from tools import web_tools, database_tools
 from config.settings import settings
 
@@ -1048,10 +447,7 @@ def create_researcher_agent():
         ],
         model=settings.default_model,
         memory=True
-    )</code></pre>
-
-            <h3>3. Error Handling</h3>
-            <pre><code>from tenacity import retry, stop_after_attempt, wait_exponential
+    )</code></pre> <h3>3. Error Handling</h3> <pre><code>from tenacity import retry, stop_after_attempt, wait_exponential
 
 @retry(
     stop=stop_after_attempt(3),
@@ -1063,10 +459,7 @@ def run_agent_with_retry(agent, input_text):
         return agent.run(input_text)
     except Exception as e:
         print(f"❌ Erro: {e}")
-        raise</code></pre>
-
-            <h3>4. Testing</h3>
-            <pre><code>import pytest
+        raise</code></pre> <h3>4. Testing</h3> <pre><code>import pytest
 from agents import create_researcher_agent
 
 @pytest.fixture
@@ -1079,84 +472,16 @@ def test_researcher_basic_query(researcher):
     assert len(result) > 100
 
 def test_researcher_memory(researcher):
-    researcher.run("Meu nome é Joêo")
+    researcher.run("Meu nome é João")
     result = researcher.run("Qual é meu nome?")
-    assert "Joêo" in result</code></pre>
-        </section>
-
-        <!-- Summary -->
-        <section class="content-section">
-            <h2>📝 Resumo Gráfico do Módulo 4</h2>
-
-            <h3>Conceitos-Chave</h3>
-
-            <p><strong>Filosofia Agno:</strong></p>
-            <ul>
-                <li>Simplicidade > Complexidade</li>
-                <li>Foco > Generalizaçêo</li>
-                <li>Transparência > Caixa-preta</li>
-            </ul>
-
-            <p><strong>Componentes:</strong></p>
-            <div class="diagram">Agent = Tools + Memory + Instructions + Model</div>
-
-            <p><strong>Patterns:</strong></p>
-            <ol>
-                <li>Single Agent (1 agente, N tools)</li>
-                <li>Agent as Tool (agente usando agente)</li>
-                <li>Pipeline (sequência de agentes)</li>
-                <li>Collaborative (agentes em paralelo)</li>
-            </ol>
-
-            <p><strong>Quando Usar:</strong></p>
-            <ul>
-                <li>✅ Protótipos rápidos</li>
-                <li>✅ Agentes autônomos</li>
-                <li>✅ Código limpo e manutenível</li>
-                <li>✅ Time pequeno</li>
-            </ul>
-        </section>
-
-        <!-- Project -->
-        <section id="projeto" class="project-section">
-            <h2>🚀 Projeto Prático do Módulo 4</h2>
-
-            <h3>Desafio: Assistente Pessoal Completo</h3>
-
-            <p><strong>Objetivo:</strong> Criar um assistente pessoal com múltiplas capacidades usando Agno.</p>
-
-            <h4>Funcionalidades:</h4>
-            <ol>
-                <li>Gerenciamento de tarefas (CRUD)</li>
-                <li>Lembretes e agenda</li>
-                <li>Notas e anotações</li>
-                <li>Busca de informações</li>
-                <li>Cálculos e conversões</li>
-                <li>Memory persistente</li>
-            </ol>
-
-            <div class="info-box">
-                <strong>📁 Código completo disponível:</strong><br>
-                Veja o arquivo completo do Assistente Pessoal (300+ linhas) no conteúdo markdown do módulo, incluindo:<br>
-                • Sistema completo de tarefas, notas e lembretes<br>
-                • Tools customizadas para cada funcionalidade<br>
-                • Storage persistente em JSON<br>
-                • Interface interativa via CLI<br>
-                • Memory conversacional
-            </div>
-
-            <h4>Como Executar</h4>
-            <pre><code># 1. Instalar dependências
+    assert "João" in result</code></pre> </section> <section class="content-section"> <h2>📝 Resumo Gráfico do Módulo 4</h2> <h3>Conceitos-Chave</h3> <p><strong>Filosofia Agno:</strong></p> <ul> <li>Simplicidade > Complexidade</li> <li>Foco > Generalização</li> <li>Transparência > Caixa-preta</li> </ul> <p><strong>Componentes:</strong></p> <div class="diagram">Agent = Tools + Memory + Instructions + Model</div> <p><strong>Patterns:</strong></p> <ol> <li>Single Agent (1 agente, N tools)</li> <li>Agent as Tool (agente usando agente)</li> <li>Pipeline (sequência de agentes)</li> <li>Collaborative (agentes em paralelo)</li> </ol> <p><strong>Quando Usar:</strong></p> <ul> <li>✅ Protótipos rápidos</li> <li>✅ Agentes autônomos</li> <li>✅ Código limpo e manutenível</li> <li>✅ Time pequeno</li> </ul> </section> <section id="projeto" class="project-section"> <h2>🚀 Projeto Prático do Módulo 4</h2> <h3>Desafio: Assistente Pessoal Completo</h3> <p><strong>Objetivo:</strong> Criar um assistente pessoal com múltiplas capacidades usando Agno.</p> <h4>Funcionalidades:</h4> <ol> <li>Gerenciamento de tarefas (CRUD)</li> <li>Lembretes e agenda</li> <li>Notas e anotações</li> <li>Busca de informações</li> <li>Cálculos e conversões</li> <li>Memory persistente</li> </ol> <div class="info-box"> <strong>📁 Código completo disponível:</strong><br> Veja o arquivo completo do Assistente Pessoal (300+ linhas) no conteúdo markdown do módulo, incluindo:<br> • Sistema completo de tarefas, notas e lembretes<br> • Tools customizadas para cada funcionalidade<br> • Storage persistente em JSON<br> • Interface interativa via CLI<br> • Memory conversacional </div> <h4>Como Executar</h4> <pre><code># 1. Instalar dependências
 pip install agno python-dotenv
 
 # 2. Configurar .env
 echo "OPENAI_API_KEY=sk-..." > .env
 
 # 3. Executar
-python personal_assistant.py</code></pre>
-
-            <h4>Exemplos de Uso</h4>
-            <pre><code>Você: Adicione "estudar Python" às minhas tarefas com alta prioridade
+python personal_assistant.py</code></pre> <h4>Exemplos de Uso</h4> <pre><code>Você: Adicione "estudar Python" às minhas tarefas com alta prioridade
 🤖 Assistente: ✓ Tarefa #1 adicionada: 'estudar Python' (prioridade: high)
 
 Você: Liste minhas tarefas pendentes
@@ -1164,76 +489,7 @@ Você: Liste minhas tarefas pendentes
 ○ #1 [high] estudar Python
 
 Você: Quanto é 25 * 17?
-🤖 Assistente: Resultado: 425</code></pre>
-        </section>
-
-        <!-- Next Steps -->
-        <section class="content-section">
-            <h2>💡 Conclusões e Próximos Passos</h2>
-
-            <h3>O que você aprendeu:</h3>
-            <ul>
-                <li>✓ Filosofia de simplicidade do Agno</li>
-                <li>✓ Criar agentes com código minimalista</li>
-                <li>✓ Desenvolver tools customizadas</li>
-                <li>✓ Implementar memory e storage</li>
-                <li>✓ RAG simplificado</li>
-                <li>✓ Sistemas multi-agentes</li>
-                <li>✓ Best practices e patterns</li>
-                <li>✓ Projeto completo production-ready</li>
-            </ul>
-
-            <h3>Agno vs LangChain: Veredito</h3>
-
-            <p><strong>Use Agno quando:</strong></p>
-            <ul>
-                <li>Velocidade de desenvolvimento é crítica</li>
-                <li>Foco em agentes autônomos</li>
-                <li>Clareza > Flexibilidade</li>
-                <li>Equipe pequena</li>
-            </ul>
-
-            <p><strong>Use LangChain quando:</strong></p>
-            <ul>
-                <li>Necessita ecossistema completo</li>
-                <li>Pipelines complexos de dados</li>
-                <li>Múltiplas integrações especializadas</li>
-            </ul>
-
-            <div class="info-box">
-                <strong>No Módulo 5</strong>, vamos explorar <strong>CrewAI</strong>, o framework especializado em orquestrar equipes de agentes que colaboram como uma tripulaçêo profissional, cada um com papel e expertise específicos.
-            </div>
-        </section>
-
-        <!-- Navigation -->
-        <nav class="module-navigation">
-            <a href="modulo-03.html" class="nav-button prev">
-                ← Módulo 3: LangChain
-            </a>
-            <a href="modulo-05.html" class="nav-button next">
-                Módulo 5: CrewAI →
-            </a>
-        </nav>
-
-    </main>
-
-    <!-- Footer -->
-    <footer style="background: #1e293b; color: white; padding: 3rem 0; margin-top: 4rem;">
-        <div class="container" style="text-align: center;">
-            <p style="margin-bottom: 1rem;">
-                <strong>FEA-IA 2.0</strong> - Formaçêo Completa em Engenharia de Agentes IA
-            </p>
-            <p style="font-size: 0.875rem; opacity: 0.8;">
-                📄 1.687 linhas | 17.000+ palavras | Nível Intermediário
-            </p>
-            <p style="font-size: 0.875rem; opacity: 0.6; margin-top: 1rem;">
-                Desenvolvido com 💜 para a comunidade de IA
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        // Topics toggle functionality
+🤖 Assistente: Resultado: 425</code></pre> </section> <section class="content-section"> <h2>💡 Conclusões e Próximos Passos</h2> <h3>O que você aprendeu:</h3> <ul> <li>✓ Filosofia de simplicidade do Agno</li> <li>✓ Criar agentes com código minimalista</li> <li>✓ Desenvolver tools customizadas</li> <li>✓ Implementar memory e storage</li> <li>✓ RAG simplificado</li> <li>✓ Sistemas multi-agentes</li> <li>✓ Best practices e patterns</li> <li>✓ Projeto completo production-ready</li> </ul> <h3>Agno vs LangChain: Veredito</h3> <p><strong>Use Agno quando:</strong></p> <ul> <li>Velocidade de desenvolvimento é crítica</li> <li>Foco em agentes autônomos</li> <li>Clareza > Flexibilidade</li> <li>Equipe pequena</li> </ul> <p><strong>Use LangChain quando:</strong></p> <ul> <li>Necessita ecossistema completo</li> <li>Pipelines complexos de dados</li> <li>Múltiplas integrações especializadas</li> </ul> <div class="info-box"> <strong>No Módulo 5</strong>, vamos explorar <strong>CrewAI</strong>, o framework especializado em orquestrar equipes de agentes que colaboram como uma tripulação profissional, cada um com papel e expertise específicos. </div> </section> <nav class="module-navigation"> <a href="modulo-03.html" class="nav-button prev"> ← Módulo 3: LangChain </a> <a href="modulo-05.html" class="nav-button next"> Módulo 5: CrewAI → </a> </nav> </main> <footer style="background:#1e293b;color:#fff;padding:3rem 0;margin-top:4rem"> <div class="container" style="text-align:center"> <p style="margin-bottom:1rem"> <strong>FEA-IA 2.0</strong> - Formação Completa em Engenharia de Agentes IA </p> <p style="font-size:.875rem;opacity:.8"> 📄 1.687 linhas | 17.000+ palavras | Nível Intermediário </p> <p style="font-size:.875rem;opacity:.6;margin-top:1rem"> Desenvolvido com 💜 para a comunidade de IA </p> </div> </footer> <script> // Topics toggle functionality
         const toggleButton = document.getElementById('topics-toggle');
         const topicsList = document.getElementById('topics-list');
         const topicsContainer = document.getElementById('topics-container');
@@ -1277,7 +533,45 @@ Você: Quanto é 25 * 17?
 
         document.querySelectorAll('section[id]').forEach(section => {
             observer.observe(section);
-        });
-    </script>
-</body>
-</html>
+        }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -6,7 +6,7 @@
 
 ---
 
-![Capa do Módulo 4](../../../imagens-conceituais/modulo4_agno_agents.png)
+![Capa do Módulo 4](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 
 ## Ato 2: A Construçêo (Perspectiva Alternativa)
 

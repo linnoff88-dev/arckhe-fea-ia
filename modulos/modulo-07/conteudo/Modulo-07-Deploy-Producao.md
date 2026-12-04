@@ -2648,7 +2648,7 @@ No **Módulo 8: Ferramentas e Ecossistema**, você explorará:
 
 Você completou o módulo mais técnico e operacional do curso. Agora você tem as habilidades para levar qualquer sistema de agentes de IA do desenvolvimento para produçêo com confiança!
 
-**→ Próximo: [Módulo 8 - Ferramentas e Ecossistema](../modulo-08/conteudo/Modulo-08-Ferramentas-Ecossistema.md)**
+**→ Próximo: [Módulo 8 - Ferramentas e Ecossistema](https://linnoff88-dev.github.io/arckhe-fea-ia/modulos/)**
 
 ---
 

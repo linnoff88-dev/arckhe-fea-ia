@@ -6,7 +6,7 @@
 
 ---
 
-![Capa do Módulo 3](../../../imagens-conceituais/modulo3_langchain.png)
+![Capa do Módulo 3](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 
 ## Ato 2: A Construçêo
 

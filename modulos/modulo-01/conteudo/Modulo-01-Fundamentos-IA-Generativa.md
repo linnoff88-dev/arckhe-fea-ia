@@ -154,7 +154,7 @@ Um prompt eficaz geralmente contém quatro componentes principais:
     > Texto: "Este filme foi horrível."
     > Sentimento: Negativo
     >
-    > Texto: "Uma obra-prima do cARCKHÉ!"
+    > Texto: "Uma obra-prima do cinema!"
     > Sentimento: Positivo
     >
     > Texto: "Achei o serviço apenas razoável."

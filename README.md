@@ -13,7 +13,7 @@
 
 ### "Você não está aprendendo sobre o futuro. Você está construindo ele."
 
-👉 **[ACESSE O CURSO ONLINE](https://linnoff88-dev.github.io/arckhe-fea-ia/FEA-IA/)**
+👉 **[ACESSE O CURSO ONLINE](https://linnoff88-dev.github.io/arckhe-fea-ia/)**
 
 </div>
 
@@ -108,7 +108,7 @@ Consulte a pasta `trilhas/` para detalhes.
 
 ## 🌐 Site e SEO
 
-- GitHub Pages online: https://linnoff88-dev.github.io/arckhe-fea-ia/FEA-IA/
+- GitHub Pages online: https://linnoff88-dev.github.io/arckhe-fea-ia/
 - Metatags OG/Twitter, `sitemap.xml`, `robots.txt`, `.nojekyll`
 - Landing page responsiva (`landing-page/`)
 
@@ -133,7 +133,7 @@ MIT — veja `LICENSE`.
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fea-ia/cursos/10-fea-ia-engenharia-de-agentes/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fea-ia/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fea-ia/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fea-ia/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fea-ia/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 <!-- /arckhe-backlink:v1 -->

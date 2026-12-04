@@ -1,405 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Módulo 3: LangChain - Domine o framework líder para desenvolvimento de aplicações IA com RAG, Agentes e Memória">
-    <title>Módulo 3: Frameworks - LangChain | FEA-IA 2.0</title>
-
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/topics.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <script defer src="../js/app.js"></script>
-
-    <style>
-        .module-hero {
-            padding: 6rem 0 4rem;
-            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-            color: white;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-
-        .module-breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-        }
-
-        .module-breadcrumb a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .module-breadcrumb a:hover {
-            text-decoration: underline;
-        }
-
-        .module-content-area {
-            padding: 4rem 0;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .module-header-info {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .info-badge {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .module-quote {
-            font-size: 1.25rem;
-            font-style: italic;
-            opacity: 0.95;
-            margin: 2rem 0;
-            padding-left: 1.5rem;
-            border-left: 4px solid rgba(255, 255, 255, 0.5);
-        }
-
-        /* Content Sections */
-        .content-section {
-            margin-bottom: 3rem;
-        }
-
-        .content-section h2 {
-            color: #8b5cf6;
-            margin-bottom: 1rem;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-
-        .content-section h3 {
-            color: #6d28d9;
-            margin: 2rem 0 1rem;
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .content-section h4 {
-            color: #333;
-            margin: 1.5rem 0 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        .content-section p {
-            line-height: 1.8;
-            color: #374151;
-            margin-bottom: 1rem;
-        }
-
-        .content-section ul, .content-section ol {
-            margin: 1rem 0;
-            padding-left: 2rem;
-        }
-
-        .content-section li {
-            margin: 0.5rem 0;
-            line-height: 1.8;
-            color: #374151;
-        }
-
-        /* Code blocks */
-        pre {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 1.5rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin: 1.5rem 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            line-height: 1.6;
-        }
-
-        code {
-            background: #f1f5f9;
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            color: #8b5cf6;
-        }
-
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: #e2e8f0;
-        }
-
-        /* Diagrams & ASCII art */
-        .diagram {
-            background: #f8fafc;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 2px solid #e2e8f0;
-            margin: 1.5rem 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            overflow-x: auto;
-            white-space: pre;
-        }
-
-        /* Info boxes */
-        .info-box {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        .warning-box {
-            background: #fef3c7;
-            border-left: 4px solid #6C67BD;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        .success-box {
-            background: #d1fae5;
-            border-left: 4px solid #10b981;
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
-        }
-
-        /* Project section */
-        .project-section {
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-            padding: 2rem;
-            border-radius: 12px;
-            margin: 3rem 0;
-        }
-
-        .project-section h2 {
-            color: #059669;
-        }
-
-        /* Navigation buttons */
-        .module-navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 2px solid #e5e7eb;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .nav-button {
-            flex: 1;
-            min-width: 200px;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .nav-button.prev {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .nav-button.next {
-            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-            color: white;
-        }
-
-        .nav-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .module-hero {
-                padding: 4rem 0 2rem;
-            }
-
-            .module-content-area {
-                padding: 2rem 0;
-            }
-
-            .module-quote {
-                font-size: 1rem;
-            }
-
-            .content-section h2 {
-                font-size: 1.5rem;
-            }
-
-            .content-section h3 {
-                font-size: 1.25rem;
-            }
-
-            pre {
-                padding: 1rem;
-                font-size: 0.75rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Hero Section -->
-    <section class="module-hero">
-        <div class="container">
-            <div class="module-breadcrumb">
-                <a href="../index.html">Início</a>
-                <span>→</span>
-                <span>Módulo 3</span>
-            </div>
-
-            <h1 class="display-1">Módulo 3: Frameworks - LangChain</h1>
-
-            <div class="module-header-info">
-                <div class="info-badge">⏱️ 10 horas</div>
-                <div class="info-badge">📊 Nível: Intermediário</div>
-                <div class="info-badge">🎯 Nível: Aplicaçêo</div>
-                <div class="info-badge">📄 1.801 linhas</div>
-            </div>
-
-            <p class="module-quote">
-                "Nêo construa do zero. Orquestre o que já existe."
-            </p>
-        </div>
-    </section>
-
-    <!-- Topics Compact Navigation -->
-    <div class="topics-container" id="topics-container">
-        <div class="topics-header">
-            <h3>📚 Conteúdo do Módulo</h3>
-            <button class="topics-toggle" id="topics-toggle" aria-label="Expandir/Recolher tópicos">
-                <span class="toggle-icon">▼</span>
-            </button>
-        </div>
-        <div class="topics-list" id="topics-list">
-            <a href="#cap-3-1" class="topic-item">
-                <span class="topic-icon">📦</span>
-                <span class="topic-text">Cap 3.1: Arquitetura LangChain</span>
-            </a>
-            <a href="#cap-3-2" class="topic-item">
-                <span class="topic-icon">⛓️</span>
-                <span class="topic-text">Cap 3.2: Chains - Pipelines Inteligentes</span>
-            </a>
-            <a href="#cap-3-3" class="topic-item">
-                <span class="topic-icon">🔍</span>
-                <span class="topic-text">Cap 3.3: RAG (Retrieval-Augmented Generation)</span>
-            </a>
-            <a href="#cap-3-4" class="topic-item">
-                <span class="topic-icon">🤖</span>
-                <span class="topic-text">Cap 3.4: Agentes LangChain</span>
-            </a>
-            <a href="#cap-3-5" class="topic-item">
-                <span class="topic-icon">🧠</span>
-                <span class="topic-text">Cap 3.5: Memory - Dando Memória aos Agentes</span>
-            </a>
-            <a href="#cap-3-6" class="topic-item">
-                <span class="topic-icon">🔌</span>
-                <span class="topic-text">Cap 3.6: Integrações e Ecosystem</span>
-            </a>
-            <a href="#projeto" class="topic-item">
-                <span class="topic-icon">🚀</span>
-                <span class="topic-text">Projeto Prático: ChatPDF Completo</span>
-            </a>
-            <a href="#dicas" class="topic-item">
-                <span class="topic-icon">💡</span>
-                <span class="topic-text">Dicas de Otimizaçêo</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <main class="container module-content-area">
-
-        <!-- Introduction -->
-        <section class="content-section">
-            <h2>Ato 2: A Construçêo</h2>
-            <p class="module-quote">
-                "Você aprendeu a falar com a IA. Agora, você vai dar a ela mêos para agir e uma mente para lembrar. Este é o momento em que passamos de meros conversadores a verdadeiros construtores de aplicações. Com LangChain, você nêo está mais limitado a uma única interaçêo; você está construindo sistemas inteligentes e persistentes."
-            </p>
-
-            <p>Bem-vindo à oficina do Engenheiro de Agentes. Se os LLMs sêo o motor e os prompts sêo o volante, <strong>LangChain é o chassi, o sistema de transmissêo e todo o conjunto</strong> que transforma um motor potente em um veículo funcional.</p>
-
-            <p>Este framework de código aberto nos dá os blocos de construçêo para criar aplicações de IA que vêo muito além de um simples chatbot. Vamos aprender a:</p>
-            <ul>
-                <li><strong>Dar memória</strong> aos nossos agentes</li>
-                <li><strong>Conectá-los a fontes de dados externas</strong></li>
-                <li><strong>Criar cadeias de raciocínio complexas</strong></li>
-                <li><strong>Orquestrar múltiplos modelos e ferramentas</strong></li>
-            </ul>
-        </section>
-
-        <!-- Chapter 3.1 -->
-        <section id="cap-3-1" class="content-section">
-            <h2>Capítulo 3.1: A Arquitetura LangChain</h2>
-
-            <h3>O Problema que LangChain Resolve</h3>
-            <p>Imagine que você precisa construir um assistente de IA que:</p>
-            <ol>
-                <li>Responde perguntas sobre documentos da sua empresa</li>
-                <li>Lembra conversas anteriores</li>
-                <li>Pode buscar informações na web quando necessário</li>
-                <li>Consulta um banco de dados SQL</li>
-                <li>Envia emails automaticamente</li>
-            </ol>
-
-            <p>Sem um framework, você teria que:</p>
-            <ul>
-                <li>Escrever código personalizado para cada integraçêo</li>
-                <li>Gerenciar manualmente o estado e a memória</li>
-                <li>Implementar lógica complexa de orquestraçêo</li>
-                <li>Lidar com diferentes formatos de API</li>
-                <li>Debugar fluxos de dados entre componentes</li>
-            </ul>
-
-            <div class="success-box">
-                <strong>LangChain abstrai toda essa complexidade.</strong>
-            </div>
-
-            <h3>Filosofia de Design</h3>
-            <p>LangChain segue princípios fundamentais:</p>
-            <ol>
-                <li><strong>Modularidade:</strong> Cada componente é independente e intercambiável</li>
-                <li><strong>Composabilidade:</strong> Componentes simples se combinam para criar sistemas complexos</li>
-                <li><strong>Abstraçêo:</strong> Interfaces unificadas para diferentes provedores e serviços</li>
-                <li><strong>Extensibilidade:</strong> Fácil criar componentes customizados</li>
-            </ol>
-
-            <h3>Os 6 Pilares da Arquitetura LangChain</h3>
-            <div class="diagram">┌─────────────────────────────────────────────────────┐
-│                    APLICAÇêO                        │
-├─────────────────────────────────────────────────────┤
-│                                                     │
-│  ┌──────────┐  ┌─────────┐  ┌────────┐  ┌────────┐│
-│  │  Models  │  │ Prompts │  │ Chains │  │ Agents ││
-│  └──────────┘  └─────────┘  └────────┘  └────────┘│
-│                                                     │
-│  ┌──────────┐  ┌─────────────────────────────────┐ │
-│  │  Memory  │  │         Tools                   │ │
-│  └──────────┘  └─────────────────────────────────┘ │
-│                                                     │
-└─────────────────────────────────────────────────────┘</div>
-
-            <h4>1. Models (Modelos)</h4>
-            <p>Interface unificada para diferentes LLMs:</p>
-            <pre><code>from langchain_openai import ChatOpenAI
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="Módulo 3: LangChain - Domine o framework líder para desenvolvimento de aplicações IA com RAG, Agentes e Memória"> <title>Módulo 3: Frameworks - LangChain | FEA-IA 2.0</title> <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"> <link rel="stylesheet" href="../css/styles.css"> <link rel="stylesheet" href="../css/topics.css"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script defer="defer" src="../js/app.js"></script> <style>.module-hero{padding:6rem 0 4rem;background:linear-gradient(135deg,#8b5cf6 0,#6d28d9 100%);color:#fff}.module-breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.875rem;margin-bottom:1rem;opacity:.9}.module-breadcrumb a{color:#fff;text-decoration:none}.module-breadcrumb a:hover{text-decoration:underline}.module-content-area{padding:4rem 0;max-width:900px;margin:0 auto}.module-header-info{display:flex;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}.info-badge{background:rgba(255,255,255,.2);padding:.5rem 1rem;border-radius:8px;font-size:.875rem;backdrop-filter:blur(10px)}.module-quote{font-size:1.25rem;font-style:italic;opacity:.95;margin:2rem 0;padding-left:1.5rem;border-left:4px solid rgba(255,255,255,.5)}.content-section{margin-bottom:3rem}.content-section h2{color:#8b5cf6;margin-bottom:1rem;font-size:2rem;font-weight:700}.content-section h3{color:#6d28d9;margin:2rem 0 1rem;font-size:1.5rem;font-weight:600}.content-section h4{color:#333;margin:1.5rem 0 .75rem;font-size:1.25rem;font-weight:600}.content-section p{line-height:1.8;color:#374151;margin-bottom:1rem}.content-section ol,.content-section ul{margin:1rem 0;padding-left:2rem}.content-section li{margin:.5rem 0;line-height:1.8;color:#374151}pre{background:#1e293b;color:#e2e8f0;padding:1.5rem;border-radius:8px;overflow-x:auto;margin:1.5rem 0;font-family:'Courier New',monospace;font-size:.875rem;line-height:1.6}code{background:#f1f5f9;padding:.2rem .4rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.875rem;color:#8b5cf6}pre code{background:0 0;padding:0;color:#e2e8f0}.diagram{background:#f8fafc;padding:1.5rem;border-radius:8px;border:2px solid #e2e8f0;margin:1.5rem 0;font-family:'Courier New',monospace;font-size:.875rem;overflow-x:auto;white-space:pre}.info-box{background:#eff6ff;border-left:4px solid #3b82f6;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}.warning-box{background:#fef3c7;border-left:4px solid #6c67bd;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}.success-box{background:#d1fae5;border-left:4px solid #10b981;padding:1rem 1.5rem;margin:1.5rem 0;border-radius:4px}.project-section{background:linear-gradient(135deg,#f0fdf4 0,#dcfce7 100%);padding:2rem;border-radius:12px;margin:3rem 0}.project-section h2{color:#059669}.module-navigation{display:flex;justify-content:space-between;margin-top:4rem;padding-top:2rem;border-top:2px solid #e5e7eb;gap:1rem;flex-wrap:wrap}.nav-button{flex:1;min-width:200px;padding:1rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600;transition:all .3s ease;text-align:center}.nav-button.prev{background:#f3f4f6;color:#374151}.nav-button.next{background:linear-gradient(135deg,#8b5cf6 0,#6d28d9 100%);color:#fff}.nav-button:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}@media (max-width:768px){.module-hero{padding:4rem 0 2rem}.module-content-area{padding:2rem 0}.module-quote{font-size:1rem}.content-section h2{font-size:1.5rem}.content-section h3{font-size:1.25rem}pre{padding:1rem;font-size:.75rem}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <section class="module-hero"> <div class="container"> <div class="module-breadcrumb"> <a href="../index.html">Início</a> <span>→</span> <span>Módulo 3</span> </div> <h1 class="display-1">Módulo 3: Frameworks - LangChain</h1> <div class="module-header-info"> <div class="info-badge">⏱️ 10 horas</div> <div class="info-badge">📊 Nível: Intermediário</div> <div class="info-badge">🎯 Nível: Aplicação</div> <div class="info-badge">📄 1.801 linhas</div> </div> <p class="module-quote"> "Não construa do zero. Orquestre o que já existe." </p> </div> </section> <div class="topics-container" id="topics-container"> <div class="topics-header"> <h3>📚 Conteúdo do Módulo</h3> <button class="topics-toggle" id="topics-toggle" aria-label="Expandir/Recolher tópicos"> <span class="toggle-icon">▼</span> </button> </div> <div class="topics-list" id="topics-list"> <a href="#cap-3-1" class="topic-item"> <span class="topic-icon">📦</span> <span class="topic-text">Cap 3.1: Arquitetura LangChain</span> </a> <a href="#cap-3-2" class="topic-item"> <span class="topic-icon">⛓️</span> <span class="topic-text">Cap 3.2: Chains - Pipelines Inteligentes</span> </a> <a href="#cap-3-3" class="topic-item"> <span class="topic-icon">🔍</span> <span class="topic-text">Cap 3.3: RAG (Retrieval-Augmented Generation)</span> </a> <a href="#cap-3-4" class="topic-item"> <span class="topic-icon">🤖</span> <span class="topic-text">Cap 3.4: Agentes LangChain</span> </a> <a href="#cap-3-5" class="topic-item"> <span class="topic-icon">🧠</span> <span class="topic-text">Cap 3.5: Memory - Dando Memória aos Agentes</span> </a> <a href="#cap-3-6" class="topic-item"> <span class="topic-icon">🔌</span> <span class="topic-text">Cap 3.6: Integrações e Ecosystem</span> </a> <a href="#projeto" class="topic-item"> <span class="topic-icon">🚀</span> <span class="topic-text">Projeto Prático: ChatPDF Completo</span> </a> <a href="#dicas" class="topic-item"> <span class="topic-icon">💡</span> <span class="topic-text">Dicas de Otimização</span> </a> </div> </div> <main class="container module-content-area"> <section class="content-section"> <h2>Ato 2: A Construção</h2> <p class="module-quote"> "Você aprendeu a falar com a IA. Agora, você vai dar a ela mãos para agir e uma mente para lembrar. Este é o momento em que passamos de meros conversadores a verdadeiros construtores de aplicações. Com LangChain, você não está mais limitado a uma única interação; você está construindo sistemas inteligentes e persistentes." </p> <p>Bem-vindo à oficina do Engenheiro de Agentes. Se os LLMs são o motor e os prompts são o volante, <strong>LangChain é o chassi, o sistema de transmissão e todo o conjunto</strong> que transforma um motor potente em um veículo funcional.</p> <p>Este framework de código aberto nos dá os blocos de construção para criar aplicações de IA que vão muito além de um simples chatbot. Vamos aprender a:</p> <ul> <li><strong>Dar memória</strong> aos nossos agentes</li> <li><strong>Conectá-los a fontes de dados externas</strong></li> <li><strong>Criar cadeias de raciocínio complexas</strong></li> <li><strong>Orquestrar múltiplos modelos e ferramentas</strong></li> </ul> </section> <section id="cap-3-1" class="content-section"> <h2>Capítulo 3.1: A Arquitetura LangChain</h2> <h3>O Problema que LangChain Resolve</h3> <p>Imagine que você precisa construir um assistente de IA que:</p> <ol> <li>Responde perguntas sobre documentos da sua empresa</li> <li>Lembra conversas anteriores</li> <li>Pode buscar informações na web quando necessário</li> <li>Consulta um banco de dados SQL</li> <li>Envia emails automaticamente</li> </ol> <p>Sem um framework, você teria que:</p> <ul> <li>Escrever código personalizado para cada integração</li> <li>Gerenciar manualmente o estado e a memória</li> <li>Implementar lógica complexa de orquestração</li> <li>Lidar com diferentes formatos de API</li> <li>Debugar fluxos de dados entre componentes</li> </ul> <div class="success-box"> <strong>LangChain abstrai toda essa complexidade.</strong> </div> <h3>Filosofia de Design</h3> <p>LangChain segue princípios fundamentais:</p> <ol> <li><strong>Modularidade:</strong> Cada componente é independente e intercambiável</li> <li><strong>Composabilidade:</strong> Componentes simples se combinam para criar sistemas complexos</li> <li><strong>Abstração:</strong> Interfaces unificadas para diferentes provedores e serviços</li> <li><strong>Extensibilidade:</strong> Fácil criar componentes customizados</li> </ol> <h3>Os 6 Pilares da Arquitetura LangChain</h3> <div class="diagram">┌─────────────────────────────────────────────────────┐ │ APLICAÇão │ ├─────────────────────────────────────────────────────┤ │ │ │ ┌──────────┐ ┌─────────┐ ┌────────┐ ┌────────┐│ │ │ Models │ │ Prompts │ │ Chains │ │ Agents ││ │ └──────────┘ └─────────┘ └────────┘ └────────┘│ │ │ │ ┌──────────┐ ┌─────────────────────────────────┐ │ │ │ Memory │ │ Tools │ │ │ └──────────┘ └─────────────────────────────────┘ │ │ │ └─────────────────────────────────────────────────────┘</div> <h4>1. Models (Modelos)</h4> <p>Interface unificada para diferentes LLMs:</p> <pre><code>from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 from langchain_community.llms import Ollama
 
@@ -408,19 +38,7 @@ llm_openai = ChatOpenAI(model="gpt-4")
 llm_claude = ChatAnthropic(model="claude-3-sonnet")
 llm_local = Ollama(model="llama3")
 
-# Trocar de modelo = trocar 1 linha de código</code></pre>
-
-            <p><strong>Tipos de modelos suportados:</strong></p>
-            <ul>
-                <li><strong>Chat Models:</strong> Conversacional (ChatGPT, Claude, etc.)</li>
-                <li><strong>LLMs:</strong> Completion-style (GPT-3, etc.)</li>
-                <li><strong>Text Embedding Models:</strong> Para criar vetores</li>
-                <li><strong>Multimodal Models:</strong> Visêo + Texto</li>
-            </ul>
-
-            <h4>2. Prompts</h4>
-            <p>Gerenciamento avançado de prompts:</p>
-            <pre><code>from langchain.prompts import PromptTemplate, ChatPromptTemplate
+# Trocar de modelo = trocar 1 linha de código</code></pre> <p><strong>Tipos de modelos suportados:</strong></p> <ul> <li><strong>Chat Models:</strong> Conversacional (ChatGPT, Claude, etc.)</li> <li><strong>LLMs:</strong> Completion-style (GPT-3, etc.)</li> <li><strong>Text Embedding Models:</strong> Para criar vetores</li> <li><strong>Multimodal Models:</strong> Visão + Texto</li> </ul> <h4>2. Prompts</h4> <p>Gerenciamento avançado de prompts:</p> <pre><code>from langchain.prompts import PromptTemplate, ChatPromptTemplate
 
 # Template simples
 template = PromptTemplate(
@@ -437,19 +55,7 @@ chat_template = ChatPromptTemplate.from_messages([
     ("human", "{pergunta}"),
     ("ai", "{resposta_parcial}"),
     ("human", "Continue...")
-])</code></pre>
-
-            <p><strong>Recursos avançados:</strong></p>
-            <ul>
-                <li>Few-shot example selectors</li>
-                <li>Conditional prompting</li>
-                <li>Prompt composition</li>
-                <li>Versioning e A/B testing</li>
-            </ul>
-
-            <h4>3. Chains</h4>
-            <p>Sequências de operações:</p>
-            <pre><code>from langchain.chains import LLMChain
+])</code></pre> <p><strong>Recursos avançados:</strong></p> <ul> <li>Few-shot example selectors</li> <li>Conditional prompting</li> <li>Prompt composition</li> <li>Versioning e A/B testing</li> </ul> <h4>3. Chains</h4> <p>Sequências de operações:</p> <pre><code>from langchain.chains import LLMChain
 
 chain = LLMChain(
     llm=llm,
@@ -459,20 +65,7 @@ chain = LLMChain(
 resultado = chain.run(
     produto="Tênis de corrida",
     publico="atletas profissionais"
-)</code></pre>
-
-            <p><strong>Tipos de Chains:</strong></p>
-            <ul>
-                <li><code>LLMChain</code>: Chain básica (LLM + Prompt)</li>
-                <li><code>SequentialChain</code>: Encadeia múltiplas chains</li>
-                <li><code>TransformChain</code>: Transforma dados entre chains</li>
-                <li><code>RouterChain</code>: Direciona para chains específicas</li>
-                <li><code>MapReduceChain</code>: Processa documentos em paralelo</li>
-            </ul>
-
-            <h4>4. Agents</h4>
-            <p>LLM como motor de decisêo:</p>
-            <pre><code>from langchain.agents import create_react_agent, AgentExecutor
+)</code></pre> <p><strong>Tipos de Chains:</strong></p> <ul> <li><code>LLMChain</code>: Chain básica (LLM + Prompt)</li> <li><code>SequentialChain</code>: Encadeia múltiplas chains</li> <li><code>TransformChain</code>: Transforma dados entre chains</li> <li><code>RouterChain</code>: Direciona para chains específicas</li> <li><code>MapReduceChain</code>: Processa documentos em paralelo</li> </ul> <h4>4. Agents</h4> <p>LLM como motor de decisão:</p> <pre><code>from langchain.agents import create_react_agent, AgentExecutor
 from langchain.tools import Tool
 
 tools = [
@@ -491,60 +84,26 @@ tools = [
 agent = create_react_agent(llm, tools, prompt)
 executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
-executor.invoke({"input": "Qual é a raiz quadrada de 144?"})</code></pre>
-
-            <h4>5. Memory</h4>
-            <p>Memória conversacional:</p>
-            <pre><code>from langchain.memory import ConversationBufferMemory
+executor.invoke({"input": "Qual é a raiz quadrada de 144?"})</code></pre> <h4>5. Memory</h4> <p>Memória conversacional:</p> <pre><code>from langchain.memory import ConversationBufferMemory
 
 memory = ConversationBufferMemory()
 
 # Armazena automaticamente histórico
 memory.save_context(
-    {"input": "Oi, meu nome é Joêo"},
-    {"output": "Olá Joêo! Como posso ajudar?"}
+    {"input": "Oi, meu nome é João"},
+    {"output": "Olá João! Como posso ajudar?"}
 )
 
 # Recupera contexto
 memory.load_memory_variables({})
-# {'history': 'Human: Oi, meu nome é Joêo\nAI: Olá Joêo!...'}</code></pre>
-
-            <p><strong>Tipos de Memory:</strong></p>
-            <ul>
-                <li><code>ConversationBufferMemory</code>: Guarda tudo</li>
-                <li><code>ConversationBufferWindowMemory</code>: Últimas N mensagens</li>
-                <li><code>ConversationSummaryMemory</code>: Resume conversas longas</li>
-                <li><code>ConversationKGMemory</code>: Extrai knowledge graph</li>
-            </ul>
-
-            <h4>6. Tools</h4>
-            <p>Conexêo com o mundo externo:</p>
-            <pre><code>from langchain.tools import WikipediaQueryRun
+# {'history': 'Human: Oi, meu nome é João\nAI: Olá João!...'}</code></pre> <p><strong>Tipos de Memory:</strong></p> <ul> <li><code>ConversationBufferMemory</code>: Guarda tudo</li> <li><code>ConversationBufferWindowMemory</code>: Últimas N mensagens</li> <li><code>ConversationSummaryMemory</code>: Resume conversas longas</li> <li><code>ConversationKGMemory</code>: Extrai knowledge graph</li> </ul> <h4>6. Tools</h4> <p>Conexão com o mundo externo:</p> <pre><code>from langchain.tools import WikipediaQueryRun
 from langchain_community.utilities import WikipediaAPIWrapper
 
 wikipedia = WikipediaQueryRun(
     api_wrapper=WikipediaAPIWrapper()
 )
 
-resultado = wikipedia.run("Inteligência Artificial")</code></pre>
-
-            <p><strong>Categorias de Tools:</strong></p>
-            <ul>
-                <li><strong>Search:</strong> Google, Bing, DuckDuckGo</li>
-                <li><strong>APIs:</strong> Weather, News, Finance</li>
-                <li><strong>Databases:</strong> SQL, MongoDB, Redis</li>
-                <li><strong>Files:</strong> PDF, CSV, JSON</li>
-                <li><strong>Custom:</strong> Suas próprias funções</li>
-            </ul>
-        </section>
-
-        <!-- Chapter 3.2 -->
-        <section id="cap-3-2" class="content-section">
-            <h2>Capítulo 3.2: Chains - Construindo Pipelines Inteligentes</h2>
-
-            <h3>LLMChain: A Fundaçêo</h3>
-            <p>A <code>LLMChain</code> é o building block mais básico:</p>
-            <pre><code>from langchain_openai import ChatOpenAI
+resultado = wikipedia.run("Inteligência Artificial")</code></pre> <p><strong>Categorias de Tools:</strong></p> <ul> <li><strong>Search:</strong> Google, Bing, DuckDuckGo</li> <li><strong>APIs:</strong> Weather, News, Finance</li> <li><strong>Databases:</strong> SQL, MongoDB, Redis</li> <li><strong>Files:</strong> PDF, CSV, JSON</li> <li><strong>Custom:</strong> Suas próprias funções</li> </ul> </section> <section id="cap-3-2" class="content-section"> <h2>Capítulo 3.2: Chains - Construindo Pipelines Inteligentes</h2> <h3>LLMChain: A Fundação</h3> <p>A <code>LLMChain</code> é o building block mais básico:</p> <pre><code>from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 
@@ -569,11 +128,7 @@ resultado = chain.invoke({
     "tom": "inspirador"
 })
 
-print(resultado['text'])</code></pre>
-
-            <h3>SequentialChain: Workflows Multi-Etapa</h3>
-            <p>Crie pipelines complexos onde a saída de uma chain alimenta a próxima:</p>
-            <pre><code>from langchain.chains import SequentialChain
+print(resultado['text'])</code></pre> <h3>SequentialChain: Workflows Multi-Etapa</h3> <p>Crie pipelines complexos onde a saída de uma chain alimenta a próxima:</p> <pre><code>from langchain.chains import SequentialChain
 
 # Chain 1: Gerar ideia de produto
 chain_ideia = LLMChain(
@@ -585,12 +140,12 @@ chain_ideia = LLMChain(
     output_key="nome_produto"
 )
 
-# Chain 2: Criar descriçêo
+# Chain 2: Criar descrição
 chain_descricao = LLMChain(
     llm=llm,
     prompt=PromptTemplate(
         input_variables=["nome_produto"],
-        template="Escreva uma descriçêo de marketing para: {nome_produto}"
+        template="Escreva uma descrição de marketing para: {nome_produto}"
     ),
     output_key="descricao"
 )
@@ -601,7 +156,7 @@ chain_slogan = LLMChain(
     prompt=PromptTemplate(
         input_variables=["nome_produto", "descricao"],
         template="""
-        Baseado no produto {nome_produto} e sua descriçêo:
+        Baseado no produto {nome_produto} e sua descrição:
         {descricao}
 
         Crie um slogan memorável (máximo 7 palavras).
@@ -622,19 +177,8 @@ pipeline_marketing = SequentialChain(
 resultado = pipeline_marketing.invoke({"categoria": "fitness wearables"})
 
 print(f"Produto: {resultado['nome_produto']}")
-print(f"Descriçêo: {resultado['descricao']}")
-print(f"Slogan: {resultado['slogan']}")</code></pre>
-
-            <div class="info-box">
-                <strong>Saída exemplo:</strong><br>
-                Produto: FitPulse Pro<br>
-                Descriçêo: O FitPulse Pro é o smartwatch definitivo para atletas...<br>
-                Slogan: Seu batimento, sua vitória
-            </div>
-
-            <h3>RouterChain: Decisões Dinâmicas</h3>
-            <p>Direcione para chains diferentes baseado no input:</p>
-            <pre><code>from langchain.chains.router import MultiPromptChain
+print(f"Descrição: {resultado['descricao']}")
+print(f"Slogan: {resultado['slogan']}")</code></pre> <div class="info-box"> <strong>Saída exemplo:</strong><br> Produto: FitPulse Pro<br> Descrição: O FitPulse Pro é o smartwatch definitivo para atletas...<br> Slogan: Seu batimento, sua vitória </div> <h3>RouterChain: Decisões Dinâmicas</h3> <p>Direcione para chains diferentes baseado no input:</p> <pre><code>from langchain.chains.router import MultiPromptChain
 
 # Definir chains especializadas
 chains = {
@@ -651,7 +195,7 @@ chain_descriptions = [
     },
     {
         "name": "codigo",
-        "description": "Bom para explicar código e conceitos de programaçêo"
+        "description": "Bom para explicar código e conceitos de programação"
     }
 ]
 
@@ -665,11 +209,7 @@ router_chain = MultiPromptChain.from_prompts(
 
 # Teste
 print(router_chain.run("Qual é 25 * 17?"))  # → matematica
-print(router_chain.run("def factorial(n): ..."))  # → codigo</code></pre>
-
-            <h3>TransformChain: Processamento de Dados</h3>
-            <p>Transforme dados entre chains:</p>
-            <pre><code>from langchain.chains import TransformChain
+print(router_chain.run("def factorial(n): ..."))  # → codigo</code></pre> <h3>TransformChain: Processamento de Dados</h3> <p>Transforme dados entre chains:</p> <pre><code>from langchain.chains import TransformChain
 
 def extrair_palavras_chave(inputs: dict) -> dict:
     texto = inputs["texto"]
@@ -687,62 +227,7 @@ transform_chain = TransformChain(
     input_variables=["texto"],
     output_variables=["palavras_chave"],
     transform=extrair_palavras_chave
-)</code></pre>
-        </section>
-
-        <!-- Chapter 3.3 -->
-        <section id="cap-3-3" class="content-section">
-            <h2>Capítulo 3.3: RAG (Retrieval-Augmented Generation)</h2>
-
-            <h3>O Problema do Conhecimento Limitado</h3>
-            <p>LLMs têm três limitações fundamentais:</p>
-            <ol>
-                <li><strong>Conhecimento Datado:</strong> Treinados até uma data de corte</li>
-                <li><strong>Sem Dados Privados:</strong> Nêo conhecem seus documentos internos</li>
-                <li><strong>Alucinações:</strong> Podem inventar informações</li>
-            </ol>
-
-            <div class="success-box">
-                <strong>RAG resolve todos esses problemas.</strong>
-            </div>
-
-            <h3>Arquitetura RAG Completa</h3>
-            <div class="diagram">┌─────────────────────────────────────────────────────────┐
-│                  FASE 1: INDEXAÇêO                      │
-│  (Executada uma vez ou periodicamente)                  │
-└─────────────────────────────────────────────────────────┘
-
-Documentos → Document Loader → Text Splitter → Embedding Model
-    ↓                               ↓                ↓
-  PDFs                          Chunks            Vetores
-  TXTs                       (pedaços)          [0.1, 0.5,...]
-  URLs                                              ↓
-                                            Vector Database
-                                            (Chroma, FAISS)
-
-┌─────────────────────────────────────────────────────────┐
-│                  FASE 2: RECUPERAÇêO                    │
-│  (Executada a cada pergunta)                            │
-└─────────────────────────────────────────────────────────┘
-
-Pergunta do Usuário → Embedding Model → Busca Semântica
-      ↓                     ↓                   ↓
-  "Qual garantia?"      [0.2, 0.4,...]   Top K chunks
-                                         relevantes
-
-┌─────────────────────────────────────────────────────────┐
-│                   FASE 3: GERAÇêO                       │
-│  (Executada a cada pergunta)                            │
-└─────────────────────────────────────────────────────────┘
-
-Pergunta + Chunks Relevantes → LLM → Resposta Final
-                 ↓
-        Context-aware prompt</div>
-
-            <h3>Implementaçêo Completa: ChatPDF</h3>
-
-            <h4>Passo 1: Document Loading</h4>
-            <pre><code>from langchain_community.document_loaders import PyPDFLoader, TextLoader, WebBaseLoader
+)</code></pre> </section> <section id="cap-3-3" class="content-section"> <h2>Capítulo 3.3: RAG (Retrieval-Augmented Generation)</h2> <h3>O Problema do Conhecimento Limitado</h3> <p>LLMs têm três limitações fundamentais:</p> <ol> <li><strong>Conhecimento Datado:</strong> Treinados até uma data de corte</li> <li><strong>Sem Dados Privados:</strong> Não conhecem seus documentos internos</li> <li><strong>Alucinações:</strong> Podem inventar informações</li> </ol> <div class="success-box"> <strong>RAG resolve todos esses problemas.</strong> </div> <h3>Arquitetura RAG Completa</h3> <div class="diagram">┌─────────────────────────────────────────────────────────┐ │ FASE 1: INDEXAÇão │ │ (Executada uma vez ou periodicamente) │ └─────────────────────────────────────────────────────────┘ Documentos → Document Loader → Text Splitter → Embedding Model ↓ ↓ ↓ PDFs Chunks Vetores TXTs (pedaços) [0.1, 0.5,...] URLs ↓ Vector Database (Chroma, FAISS) ┌─────────────────────────────────────────────────────────┐ │ FASE 2: RECUPERAÇão │ │ (Executada a cada pergunta) │ └─────────────────────────────────────────────────────────┘ Pergunta do Usuário → Embedding Model → Busca Semântica ↓ ↓ ↓ "Qual garantia?" [0.2, 0.4,...] Top K chunks relevantes ┌─────────────────────────────────────────────────────────┐ │ FASE 3: GERAÇão │ │ (Executada a cada pergunta) │ └─────────────────────────────────────────────────────────┘ Pergunta + Chunks Relevantes → LLM → Resposta Final ↓ Context-aware prompt</div> <h3>Implementação Completa: ChatPDF</h3> <h4>Passo 1: Document Loading</h4> <pre><code>from langchain_community.document_loaders import PyPDFLoader, TextLoader, WebBaseLoader
 
 # Carregar PDF
 loader_pdf = PyPDFLoader("manual_produto.pdf")
@@ -762,17 +247,7 @@ loader = DirectoryLoader(
 )
 todos_docs = loader.load()
 
-print(f"Carregados {len(todos_docs)} documentos")</code></pre>
-
-            <h4>Passo 2: Text Splitting</h4>
-            <p>Documentos precisam ser divididos em chunks para:</p>
-            <ul>
-                <li>Caber no contexto do LLM</li>
-                <li>Melhorar precisêo da busca semântica</li>
-                <li>Otimizar performance</li>
-            </ul>
-
-            <pre><code>from langchain.text_splitter import RecursiveCharacterTextSplitter
+print(f"Carregados {len(todos_docs)} documentos")</code></pre> <h4>Passo 2: Text Splitting</h4> <p>Documentos precisam ser divididos em chunks para:</p> <ul> <li>Caber no contexto do LLM</li> <li>Melhorar precisão da busca semântica</li> <li>Otimizar performance</li> </ul> <pre><code>from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=1000,        # Tamanho de cada chunk
@@ -784,18 +259,15 @@ text_splitter = RecursiveCharacterTextSplitter(
 chunks = text_splitter.split_documents(todos_docs)
 
 print(f"Documentos divididos em {len(chunks)} chunks")
-print(f"Exemplo de chunk:\n{chunks[0].page_content[:200]}...")</code></pre>
-
-            <h4>Passo 3: Embeddings</h4>
-            <pre><code>from langchain_openai import OpenAIEmbeddings
+print(f"Exemplo de chunk:\n{chunks[0].page_content[:200]}...")</code></pre> <h4>Passo 3: Embeddings</h4> <pre><code>from langchain_openai import OpenAIEmbeddings
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
-# Opçêo 1: OpenAI (pago, alta qualidade)
+# Opção 1: OpenAI (pago, alta qualidade)
 embeddings_openai = OpenAIEmbeddings(
     model="text-embedding-3-small"
 )
 
-# Opçêo 2: Open-source (gratuito)
+# Opção 2: Open-source (gratuito)
 embeddings_hf = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
@@ -803,12 +275,9 @@ embeddings_hf = HuggingFaceEmbeddings(
 # Testar embedding
 vetor = embeddings_openai.embed_query("Qual é a garantia?")
 print(f"Dimensões do vetor: {len(vetor)}")
-print(f"Primeiros valores: {vetor[:5]}")</code></pre>
+print(f"Primeiros valores: {vetor[:5]}")</code></pre> <h4>Passo 4: Vector Store</h4> <pre><code>from langchain_community.vectorstores import FAISS, Chroma
 
-            <h4>Passo 4: Vector Store</h4>
-            <pre><code>from langchain_community.vectorstores import FAISS, Chroma
-
-# Opçêo 1: FAISS (local, rápido, sem dependências)
+# Opção 1: FAISS (local, rápido, sem dependências)
 vectorstore_faiss = FAISS.from_documents(
     documents=chunks,
     embedding=embeddings_openai
@@ -824,16 +293,13 @@ vectorstore_carregado = FAISS.load_local(
     allow_dangerous_deserialization=True
 )
 
-# Opçêo 2: Chroma (persistent, com metadados)
+# Opção 2: Chroma (persistent, com metadados)
 vectorstore_chroma = Chroma.from_documents(
     documents=chunks,
     embedding=embeddings_openai,
     persist_directory="./chroma_db"
-)</code></pre>
-
-            <h4>Passo 5: Retrieval</h4>
-            <pre><code># Busca simples por similaridade
-query = "Qual é a política de devoluçêo?"
+)</code></pre> <h4>Passo 5: Retrieval</h4> <pre><code># Busca simples por similaridade
+query = "Qual é a política de devolução?"
 docs_relevantes = vectorstore_faiss.similarity_search(
     query,
     k=4  # Top 4 resultados mais relevantes
@@ -851,10 +317,7 @@ docs_com_score = vectorstore_faiss.similarity_search_with_score(
 )
 
 for doc, score in docs_com_score:
-    print(f"Score: {score:.4f} | {doc.page_content[:100]}...")</code></pre>
-
-            <h4>Passo 6: Geraçêo com Contexto</h4>
-            <pre><code>from langchain.chains import RetrievalQA
+    print(f"Score: {score:.4f} | {doc.page_content[:100]}...")</code></pre> <h4>Passo 6: Geração com Contexto</h4> <pre><code>from langchain.chains import RetrievalQA
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(model="gpt-4", temperature=0)
@@ -876,18 +339,7 @@ print(f"Pergunta: {pergunta}")
 print(f"\nResposta: {resultado['result']}")
 print(f"\nFontes utilizadas:")
 for doc in resultado['source_documents']:
-    print(f"- {doc.metadata['source']}, página {doc.metadata.get('page', 'N/A')}")</code></pre>
-
-            <div class="info-box">
-                <strong>Chain Types explicados:</strong><br>
-                1. <strong>"stuff"</strong> - Coloca tudo em um prompt (melhor para poucos docs)<br>
-                2. <strong>"map_reduce"</strong> - Processa docs em paralelo, depois combina<br>
-                3. <strong>"refine"</strong> - Processa docs sequencialmente, refinando resposta<br>
-                4. <strong>"map_rerank"</strong> - Pontua cada doc, escolhe melhor resposta
-            </div>
-
-            <h3>RAG Conversacional (com memória)</h3>
-            <pre><code>from langchain.chains import ConversationalRetrievalChain
+    print(f"- {doc.metadata['source']}, página {doc.metadata.get('page', 'N/A')}")</code></pre> <div class="info-box"> <strong>Chain Types explicados:</strong><br> 1. <strong>"stuff"</strong> - Coloca tudo em um prompt (melhor para poucos docs)<br> 2. <strong>"map_reduce"</strong> - Processa docs em paralelo, depois combina<br> 3. <strong>"refine"</strong> - Processa docs sequencialmente, refinando resposta<br> 4. <strong>"map_rerank"</strong> - Pontua cada doc, escolhe melhor resposta </div> <h3>RAG Conversacional (com memória)</h3> <pre><code>from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferMemory
 
 # Criar memória
@@ -915,55 +367,7 @@ perguntas = [
 for pergunta in perguntas:
     resultado = conversational_chain.invoke({"question": pergunta})
     print(f"\nQ: {pergunta}")
-    print(f"A: {resultado['answer']}")</code></pre>
-        </section>
-
-        <!-- Chapter 3.4 -->
-        <section id="cap-3-4" class="content-section">
-            <h2>Capítulo 3.4: Agentes LangChain - Inteligência Autônoma</h2>
-
-            <h3>Do Scripted ao Autônomo</h3>
-            <p><strong>Chains</strong> sêo como seguir uma receita:</p>
-            <ul>
-                <li>Passo 1: Faça X</li>
-                <li>Passo 2: Faça Y</li>
-                <li>Passo 3: Faça Z</li>
-            </ul>
-
-            <p><strong>Agents</strong> sêo como ter um chef que decide:</p>
-            <ul>
-                <li>Qual receita seguir</li>
-                <li>Que ingredientes usar</li>
-                <li>Quando improvisar</li>
-            </ul>
-
-            <h3>O Padrêo ReAct (Reason + Act)</h3>
-            <div class="diagram">┌─────────────────────────────────────────────┐
-│         CICLO DO AGENTE REACT               │
-└─────────────────────────────────────────────┘
-
-1. THOUGHT (Pensamento)
-   "Preciso saber o clima atual em Sêo Paulo"
-   ↓
-2. ACTION (Açêo)
-   Tool: weather_api
-   ↓
-3. ACTION INPUT (Entrada)
-   Input: "Sêo Paulo, Brasil"
-   ↓
-4. OBSERVATION (Observaçêo)
-   Result: "25°C, ensolarado"
-   ↓
-5. THOUGHT (Pensamento)
-   "Agora tenho a informaçêo, posso responder"
-   ↓
-6. FINAL ANSWER (Resposta Final)
-   "O clima em Sêo Paulo está 25°C e ensolarado"</div>
-
-            <h3>Criando Seu Primeiro Agente</h3>
-
-            <h4>Passo 1: Definir Tools</h4>
-            <pre><code>from langchain.tools import Tool
+    print(f"A: {resultado['answer']}")</code></pre> </section> <section id="cap-3-4" class="content-section"> <h2>Capítulo 3.4: Agentes LangChain - Inteligência Autônoma</h2> <h3>Do Scripted ao Autônomo</h3> <p><strong>Chains</strong> são como seguir uma receita:</p> <ul> <li>Passo 1: Faça X</li> <li>Passo 2: Faça Y</li> <li>Passo 3: Faça Z</li> </ul> <p><strong>Agents</strong> são como ter um chef que decide:</p> <ul> <li>Qual receita seguir</li> <li>Que ingredientes usar</li> <li>Quando improvisar</li> </ul> <h3>O Padrão ReAct (Reason + Act)</h3> <div class="diagram">┌─────────────────────────────────────────────┐ │ CICLO DO AGENTE REACT │ └─────────────────────────────────────────────┘ 1. THOUGHT (Pensamento) "Preciso saber o clima atual em São Paulo" ↓ 2. ACTION (Ação) Tool: weather_api ↓ 3. ACTION INPUT (Entrada) Input: "São Paulo, Brasil" ↓ 4. OBSERVATION (Observação) Result: "25°C, ensolarado" ↓ 5. THOUGHT (Pensamento) "Agora tenho a informação, posso responder" ↓ 6. FINAL ANSWER (Resposta Final) "O clima em São Paulo está 25°C e ensolarado"</div> <h3>Criando Seu Primeiro Agente</h3> <h4>Passo 1: Definir Tools</h4> <pre><code>from langchain.tools import Tool
 from langchain_community.utilities import WikipediaAPIWrapper
 import requests
 
@@ -992,7 +396,7 @@ tool_calc = Tool(
     func=calculadora,
     description="""
     Útil para fazer cálculos matemáticos. Input deve ser uma
-    expressêo matemática válida em Python (ex: '2 + 2', '10 ** 3').
+    expressão matemática válida em Python (ex: '2 + 2', '10 ** 3').
     """
 )
 
@@ -1006,14 +410,11 @@ tool_search = Tool(
     description="""
     Útil para buscar informações atualizadas na internet.
     Use quando precisar de notícias recentes, dados atuais,
-    ou informações que nêo estêo na Wikipedia.
+    ou informações que não estão na Wikipedia.
     """
 )
 
-tools = [tool_wikipedia, tool_calc, tool_search]</code></pre>
-
-            <h4>Passo 2: Criar o Agente</h4>
-            <pre><code>from langchain.agents import create_react_agent, AgentExecutor
+tools = [tool_wikipedia, tool_calc, tool_search]</code></pre> <h4>Passo 2: Criar o Agente</h4> <pre><code>from langchain.agents import create_react_agent, AgentExecutor
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 
@@ -1029,9 +430,9 @@ Use o seguinte formato:
 
 Question: a pergunta de entrada que você deve responder
 Thought: você deve sempre pensar sobre o que fazer
-Action: a açêo a tomar, deve ser uma de [{tool_names}]
-Action Input: a entrada para a açêo
-Observation: o resultado da açêo
+Action: a ação a tomar, deve ser uma de [{tool_names}]
+Action Input: a entrada para a ação
+Observation: o resultado da ação
 ... (este Thought/Action/Action Input/Observation pode se repetir N vezes)
 Thought: Agora eu sei a resposta final
 Final Answer: a resposta final para a pergunta original
@@ -1049,17 +450,14 @@ agent = create_react_agent(
     prompt=react_prompt
 )
 
-# Executor (gerencia execuçêo)
+# Executor (gerencia execução)
 agent_executor = AgentExecutor(
     agent=agent,
     tools=tools,
     verbose=True,  # Mostra raciocínio
     max_iterations=10,  # Limite de segurança
     handle_parsing_errors=True
-)</code></pre>
-
-            <h4>Passo 3: Executar o Agente</h4>
-            <pre><code># Teste 1: Requer Wikipedia
+)</code></pre> <h4>Passo 3: Executar o Agente</h4> <pre><code># Teste 1: Requer Wikipedia
 resposta1 = agent_executor.invoke({
     "input": "Quem foi Albert Einstein e em que ano nasceu?"
 })
@@ -1075,16 +473,12 @@ print(resposta2['output'])
 resposta3 = agent_executor.invoke({
     "input": """
     O PIB do Brasil em 2023 foi de 10.9 trilhões de reais.
-    Se dividirmos isso pela populaçêo de 215 milhões,
+    Se dividirmos isso pela população de 215 milhões,
     quanto é o PIB per capita em reais?
     """
 })
 print(resposta3['output'])
-# Agente vai: buscar confirmaçêo do PIB → calcular divisêo → responder</code></pre>
-
-            <div class="info-box">
-                <strong>Exemplo de saída (verbose=True):</strong><br>
-                <pre>> Entering new AgentExecutor chain...
+# Agente vai: buscar confirmação do PIB → calcular divisão → responder</code></pre> <div class="info-box"> <strong>Exemplo de saída (verbose=True):</strong><br> <pre>> Entering new AgentExecutor chain...
 
 Question: Qual é a raiz quadrada de 12345?
 
@@ -1096,23 +490,14 @@ Observation: 111.1081249402829
 Thought: Agora eu sei a resposta final.
 Final Answer: A raiz quadrada de 12345 é aproximadamente 111.11.
 
-> Finished chain.</pre>
-            </div>
-
-            <h3>Tipos de Agentes no LangChain</h3>
-
-            <h4>1. Zero-Shot ReAct Agent</h4>
-            <pre><code>from langchain.agents import create_react_agent
+> Finished chain.</pre> </div> <h3>Tipos de Agentes no LangChain</h3> <h4>1. Zero-Shot ReAct Agent</h4> <pre><code>from langchain.agents import create_react_agent
 
 # Decide ferramentas baseado apenas em descrições
 agent_zero_shot = create_react_agent(
     llm=llm,
     tools=tools,
     prompt=react_prompt
-)</code></pre>
-
-            <h4>2. Conversational Agent (com memória)</h4>
-            <pre><code>from langchain.agents import create_conversational_agent
+)</code></pre> <h4>2. Conversational Agent (com memória)</h4> <pre><code>from langchain.agents import create_conversational_agent
 from langchain.memory import ConversationBufferMemory
 
 memory = ConversationBufferMemory(
@@ -1131,10 +516,7 @@ conversational_agent = create_conversational_agent(
 executor = AgentExecutor(agent=conversational_agent, tools=tools)
 
 executor.invoke({"input": "Pesquise sobre Python"})
-executor.invoke({"input": "E quanto a performance?"})  # Lembra que é sobre Python</code></pre>
-
-            <h4>3. OpenAI Functions Agent</h4>
-            <pre><code>from langchain.agents import create_openai_functions_agent
+executor.invoke({"input": "E quanto a performance?"})  # Lembra que é sobre Python</code></pre> <h4>3. OpenAI Functions Agent</h4> <pre><code>from langchain.agents import create_openai_functions_agent
 
 # Usa function calling nativo do GPT-4
 functions_agent = create_openai_functions_agent(
@@ -1143,12 +525,7 @@ functions_agent = create_openai_functions_agent(
     prompt=react_prompt
 )
 
-# Mais confiável e menos propenso a erros de parsing</code></pre>
-
-            <h3>Criando Tools Customizadas</h3>
-
-            <h4>Tool Simples (funçêo)</h4>
-            <pre><code>@tool
+# Mais confiável e menos propenso a erros de parsing</code></pre> <h3>Criando Tools Customizadas</h3> <h4>Tool Simples (função)</h4> <pre><code>@tool
 def consultar_estoque(produto: str) -> str:
     """
     Consulta estoque de um produto no sistema.
@@ -1164,10 +541,7 @@ def consultar_estoque(produto: str) -> str:
     quantidade = estoque_db.get(produto.lower(), 0)
     return f"Estoque de {produto}: {quantidade} unidades"
 
-tools.append(consultar_estoque)</code></pre>
-
-            <h4>Tool com API Externa</h4>
-            <pre><code>from langchain.tools import tool
+tools.append(consultar_estoque)</code></pre> <h4>Tool com API Externa</h4> <pre><code>from langchain.tools import tool
 import requests
 
 @tool
@@ -1188,26 +562,7 @@ def buscar_cep(cep: str) -> str:
             {data['logradouro']}, {data['bairro']}
             {data['localidade']} - {data['uf']}
             """
-    return "CEP nêo encontrado"</code></pre>
-        </section>
-
-        <!-- Chapter 3.5 -->
-        <section id="cap-3-5" class="content-section">
-            <h2>Capítulo 3.5: Memory - Dando Memória aos Agentes</h2>
-
-            <h3>Por Que Memória é Crucial</h3>
-            <p>LLMs sêo <strong>stateless</strong> por padrêo - cada chamada é independente. Memória permite:</p>
-            <ul>
-                <li>Conversas naturais multi-turn</li>
-                <li>Personalizaçêo baseada em histórico</li>
-                <li>Contexto acumulado</li>
-                <li>Aprendizado de preferências</li>
-            </ul>
-
-            <h3>Tipos de Memory no LangChain</h3>
-
-            <h4>1. ConversationBufferMemory (Memória Completa)</h4>
-            <pre><code>from langchain.memory import ConversationBufferMemory
+    return "CEP não encontrado"</code></pre> </section> <section id="cap-3-5" class="content-section"> <h2>Capítulo 3.5: Memory - Dando Memória aos Agentes</h2> <h3>Por Que Memória é Crucial</h3> <p>LLMs são <strong>stateless</strong> por padrão - cada chamada é independente. Memória permite:</p> <ul> <li>Conversas naturais multi-turn</li> <li>Personalização baseada em histórico</li> <li>Contexto acumulado</li> <li>Aprendizado de preferências</li> </ul> <h3>Tipos de Memory no LangChain</h3> <h4>1. ConversationBufferMemory (Memória Completa)</h4> <pre><code>from langchain.memory import ConversationBufferMemory
 
 memory = ConversationBufferMemory()
 
@@ -1223,17 +578,9 @@ memory.save_context(
 )
 
 # Recuperar histórico completo
-print(memory.load_memory_variables({}))</code></pre>
-
-            <div class="info-box">
-                <strong>Saída:</strong><br>
-                <pre>{
+print(memory.load_memory_variables({}))</code></pre> <div class="info-box"> <strong>Saída:</strong><br> <pre>{
   'history': 'Human: Olá! Meu nome é Ana\nAI: Olá Ana! Como posso ajudar?\nHuman: Preciso de ajuda com Python\nAI: Claro! Qual sua dúvida sobre Python?'
-}</pre>
-            </div>
-
-            <p><strong>Usar com Chain:</strong></p>
-            <pre><code>from langchain.chains import ConversationChain
+}</pre> </div> <p><strong>Usar com Chain:</strong></p> <pre><code>from langchain.chains import ConversationChain
 
 conversation = ConversationChain(
     llm=llm,
@@ -1241,67 +588,43 @@ conversation = ConversationChain(
     verbose=True
 )
 
-conversation.predict(input="Oi, sou Joêo")
-conversation.predict(input="Qual é meu nome?")  # Vai lembrar: Joêo</code></pre>
-
-            <h4>2. ConversationBufferWindowMemory (Janela Deslizante)</h4>
-            <pre><code>from langchain.memory import ConversationBufferWindowMemory
+conversation.predict(input="Oi, sou João")
+conversation.predict(input="Qual é meu nome?")  # Vai lembrar: João</code></pre> <h4>2. ConversationBufferWindowMemory (Janela Deslizante)</h4> <pre><code>from langchain.memory import ConversationBufferWindowMemory
 
 # Mantém apenas últimas K interações
 memory_window = ConversationBufferWindowMemory(k=3)
 
-# Depois de 10 interações, só lembra as 3 últimas</code></pre>
-
-            <p><strong>Quando usar:</strong></p>
-            <ul>
-                <li>Conversas longas</li>
-                <li>Limitar custos de tokens</li>
-                <li>Focar em contexto recente</li>
-            </ul>
-
-            <h4>3. ConversationSummaryMemory (Resumo Inteligente)</h4>
-            <pre><code>from langchain.memory import ConversationSummaryMemory
+# Depois de 10 interações, só lembra as 3 últimas</code></pre> <p><strong>Quando usar:</strong></p> <ul> <li>Conversas longas</li> <li>Limitar custos de tokens</li> <li>Focar em contexto recente</li> </ul> <h4>3. ConversationSummaryMemory (Resumo Inteligente)</h4> <pre><code>from langchain.memory import ConversationSummaryMemory
 
 # Resume conversas longas
 memory_summary = ConversationSummaryMemory(llm=llm)
 
 memory_summary.save_context(
-    {"input": "Quero comprar um notebook para programaçêo"},
+    {"input": "Quero comprar um notebook para programação"},
     {"output": "Recomendo um com pelo menos 16GB RAM e SSD"}
 )
 
 memory_summary.save_context(
     {"input": "Qual processador você recomenda?"},
-    {"output": "Intel i7 ou AMD Ryzen 7 sêo ótimas opções"}
+    {"output": "Intel i7 ou AMD Ryzen 7 são ótimas opções"}
 )
 
 # Em vez de guardar tudo, cria resumo
-print(memory_summary.load_memory_variables({}))</code></pre>
-
-            <div class="info-box">
-                <strong>Saída:</strong><br>
-                <pre>{
-  'history': 'O usuário está interessado em comprar um notebook para programaçêo. Recomendei especificações mínimas de 16GB RAM, SSD, e processadores Intel i7 ou AMD Ryzen 7.'
-}</pre>
-            </div>
-
-            <h4>4. ConversationSummaryBufferMemory (Híbrido)</h4>
-            <pre><code>from langchain.memory import ConversationSummaryBufferMemory
+print(memory_summary.load_memory_variables({}))</code></pre> <div class="info-box"> <strong>Saída:</strong><br> <pre>{
+  'history': 'O usuário está interessado em comprar um notebook para programação. Recomendei especificações mínimas de 16GB RAM, SSD, e processadores Intel i7 ou AMD Ryzen 7.'
+}</pre> </div> <h4>4. ConversationSummaryBufferMemory (Híbrido)</h4> <pre><code>from langchain.memory import ConversationSummaryBufferMemory
 
 # Resume antigas, mantém recentes completas
 memory_hybrid = ConversationSummaryBufferMemory(
     llm=llm,
     max_token_limit=500  # Limite antes de resumir
-)</code></pre>
-
-            <h4>5. ConversationKGMemory (Knowledge Graph)</h4>
-            <pre><code>from langchain.memory import ConversationKGMemory
+)</code></pre> <h4>5. ConversationKGMemory (Knowledge Graph)</h4> <pre><code>from langchain.memory import ConversationKGMemory
 
 # Extrai relações entre entidades
 memory_kg = ConversationKGMemory(llm=llm)
 
 memory_kg.save_context(
-    {"input": "Joêo mora em Sêo Paulo"},
+    {"input": "João mora em São Paulo"},
     {"output": "Entendi"}
 )
 
@@ -1310,11 +633,8 @@ memory_kg.save_context(
     {"output": "Anotado"}
 )
 
-# Cria grafo: Joêo --mora_em--> Sêo Paulo
-#             Joêo --trabalha_em--> Google</code></pre>
-
-            <h3>Memory Persistente (Banco de Dados)</h3>
-            <pre><code>from langchain.memory import ConversationBufferMemory
+# Cria grafo: João --mora_em--> São Paulo
+#             João --trabalha_em--> Google</code></pre> <h3>Memory Persistente (Banco de Dados)</h3> <pre><code>from langchain.memory import ConversationBufferMemory
 from langchain.memory.chat_message_histories import RedisChatMessageHistory
 
 # Salvar em Redis
@@ -1335,10 +655,7 @@ sql_history = SQLChatMessageHistory(
     connection_string="sqlite:///chat_history.db"
 )
 
-memory_sql = ConversationBufferMemory(chat_memory=sql_history)</code></pre>
-
-            <h3>Memory com Agentes</h3>
-            <pre><code>from langchain.agents import initialize_agent, AgentType
+memory_sql = ConversationBufferMemory(chat_memory=sql_history)</code></pre> <h3>Memory com Agentes</h3> <pre><code>from langchain.agents import initialize_agent, AgentType
 from langchain.memory import ConversationBufferMemory
 
 memory = ConversationBufferMemory(
@@ -1357,15 +674,7 @@ agent_with_memory = initialize_agent(
 # Conversa com contexto
 agent_with_memory.invoke({"input": "Meu nome é Carlos e gosto de futebol"})
 agent_with_memory.invoke({"input": "Qual meu esporte favorito?"})  # Lembra!
-agent_with_memory.invoke({"input": "E meu nome?"})  # Também lembra!</code></pre>
-        </section>
-
-        <!-- Chapter 3.6 -->
-        <section id="cap-3-6" class="content-section">
-            <h2>Capítulo 3.6: Integrações e Ecosystem</h2>
-
-            <h3>Document Loaders (60+ tipos)</h3>
-            <pre><code># PDFs
+agent_with_memory.invoke({"input": "E meu nome?"})  # Também lembra!</code></pre> </section> <section id="cap-3-6" class="content-section"> <h2>Capítulo 3.6: Integrações e Ecosystem</h2> <h3>Document Loaders (60+ tipos)</h3> <pre><code># PDFs
 from langchain_community.document_loaders import PyPDFLoader, PDFMinerLoader
 
 # Web
@@ -1381,20 +690,14 @@ from langchain_community.document_loaders import GitLoader, NotebookLoader
 from langchain_community.document_loaders import DataFrameLoader, SQLDatabaseLoader
 
 # APIs
-from langchain_community.document_loaders import GoogleDriveLoader, NotionDBLoader</code></pre>
-
-            <h3>Vector Stores (50+ opções)</h3>
-            <pre><code># Local
+from langchain_community.document_loaders import GoogleDriveLoader, NotionDBLoader</code></pre> <h3>Vector Stores (50+ opções)</h3> <pre><code># Local
 from langchain_community.vectorstores import FAISS, Chroma, DocArrayInMemorySearch
 
 # Cloud
 from langchain_community.vectorstores import Pinecone, Weaviate, Qdrant
 
 # Databases
-from langchain_community.vectorstores import PGVector, Redis, ElasticsearchStore</code></pre>
-
-            <h3>LLM Providers</h3>
-            <pre><code># Proprietários
+from langchain_community.vectorstores import PGVector, Redis, ElasticsearchStore</code></pre> <h3>LLM Providers</h3> <pre><code># Proprietários
 from langchain_openai import ChatOpenAI, OpenAI
 from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -1403,83 +706,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_community.llms import Ollama, HuggingFaceHub, LlamaCpp
 
 # Self-hosted
-from langchain_community.llms import HuggingFacePipeline</code></pre>
-        </section>
-
-        <!-- Summary -->
-        <section class="content-section">
-            <h2>📝 Resumo Gráfico do Módulo 3</h2>
-
-            <h3>Conceitos-Chave</h3>
-            <p><strong>LangChain = Framework de Orquestraçêo</strong></p>
-            <ul>
-                <li>Modularidade + Composabilidade</li>
-                <li>Abstraçêo de complexidade</li>
-                <li>Ecosystem rico</li>
-            </ul>
-
-            <p><strong>6 Pilares:</strong></p>
-            <ol>
-                <li>Models (LLMs)</li>
-                <li>Prompts (Templates)</li>
-                <li>Chains (Pipelines)</li>
-                <li>Agents (Autonomia)</li>
-                <li>Memory (Contexto)</li>
-                <li>Tools (Conexões externas)</li>
-            </ol>
-
-            <p><strong>RAG (Retrieval-Augmented Generation):</strong></p>
-            <ul>
-                <li>Indexaçêo → Embedding → VectorDB</li>
-                <li>Retrieval → Busca semântica</li>
-                <li>Generation → LLM com contexto</li>
-            </ul>
-
-            <p><strong>Agents:</strong></p>
-            <ul>
-                <li>ReAct (Reason + Act)</li>
-                <li>Tools customizadas</li>
-                <li>Decisões autônomas</li>
-            </ul>
-        </section>
-
-        <!-- Project -->
-        <section id="projeto" class="project-section">
-            <h2>🚀 Projeto Prático do Módulo 3</h2>
-
-            <h3>Desafio: ChatPDF Completo com Interface Web</h3>
-
-            <p><strong>Objetivo:</strong> Construir uma aplicaçêo completa de RAG que permite:</p>
-            <ol>
-                <li>Upload de múltiplos PDFs</li>
-                <li>Processamento e indexaçêo automática</li>
-                <li>Chat conversacional com memória</li>
-                <li>Citaçêo de fontes</li>
-                <li>Interface web intuitiva</li>
-            </ol>
-
-            <h4>Especificações Técnicas</h4>
-            <p><strong>Stack:</strong></p>
-            <ul>
-                <li>LangChain para RAG</li>
-                <li>OpenAI para embeddings e LLM</li>
-                <li>FAISS para vector store (local)</li>
-                <li>Streamlit para interface web</li>
-                <li>Python 3.10+</li>
-            </ul>
-
-            <div class="info-box">
-                <strong>📁 Código completo disponível:</strong><br>
-                Veja o arquivo completo do projeto ChatPDF (200+ linhas) no conteúdo markdown do módulo, incluindo:<br>
-                • Interface Streamlit completa<br>
-                • Sistema de upload e processamento de PDFs<br>
-                • RAG conversacional com memória<br>
-                • Citaçêo de fontes com metadados<br>
-                • requirements.txt e instruções de setup
-            </div>
-
-            <h4>Como Executar</h4>
-            <pre><code># 1. Criar ambiente virtual
+from langchain_community.llms import HuggingFacePipeline</code></pre> </section> <section class="content-section"> <h2>📝 Resumo Gráfico do Módulo 3</h2> <h3>Conceitos-Chave</h3> <p><strong>LangChain = Framework de Orquestração</strong></p> <ul> <li>Modularidade + Composabilidade</li> <li>Abstração de complexidade</li> <li>Ecosystem rico</li> </ul> <p><strong>6 Pilares:</strong></p> <ol> <li>Models (LLMs)</li> <li>Prompts (Templates)</li> <li>Chains (Pipelines)</li> <li>Agents (Autonomia)</li> <li>Memory (Contexto)</li> <li>Tools (Conexões externas)</li> </ol> <p><strong>RAG (Retrieval-Augmented Generation):</strong></p> <ul> <li>Indexação → Embedding → VectorDB</li> <li>Retrieval → Busca semântica</li> <li>Generation → LLM com contexto</li> </ul> <p><strong>Agents:</strong></p> <ul> <li>ReAct (Reason + Act)</li> <li>Tools customizadas</li> <li>Decisões autônomas</li> </ul> </section> <section id="projeto" class="project-section"> <h2>🚀 Projeto Prático do Módulo 3</h2> <h3>Desafio: ChatPDF Completo com Interface Web</h3> <p><strong>Objetivo:</strong> Construir uma aplicação completa de RAG que permite:</p> <ol> <li>Upload de múltiplos PDFs</li> <li>Processamento e indexação automática</li> <li>Chat conversacional com memória</li> <li>Citação de fontes</li> <li>Interface web intuitiva</li> </ol> <h4>Especificações Técnicas</h4> <p><strong>Stack:</strong></p> <ul> <li>LangChain para RAG</li> <li>OpenAI para embeddings e LLM</li> <li>FAISS para vector store (local)</li> <li>Streamlit para interface web</li> <li>Python 3.10+</li> </ul> <div class="info-box"> <strong>📁 Código completo disponível:</strong><br> Veja o arquivo completo do projeto ChatPDF (200+ linhas) no conteúdo markdown do módulo, incluindo:<br> • Interface Streamlit completa<br> • Sistema de upload e processamento de PDFs<br> • RAG conversacional com memória<br> • Citação de fontes com metadados<br> • requirements.txt e instruções de setup </div> <h4>Como Executar</h4> <pre><code># 1. Criar ambiente virtual
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # ou
@@ -1488,16 +715,8 @@ venv\Scripts\activate  # Windows
 # 2. Instalar dependências
 pip install -r requirements.txt
 
-# 3. Executar aplicaçêo
-streamlit run chatpdf_app.py</code></pre>
-        </section>
-
-        <!-- Tips -->
-        <section id="dicas" class="content-section">
-            <h2>💡 Dicas de Otimizaçêo e Debugging</h2>
-
-            <h3>1. Debugging de Chains</h3>
-            <pre><code># Ativar verbose
+# 3. Executar aplicação
+streamlit run chatpdf_app.py</code></pre> </section> <section id="dicas" class="content-section"> <h2>💡 Dicas de Otimização e Debugging</h2> <h3>1. Debugging de Chains</h3> <pre><code># Ativar verbose
 chain = LLMChain(llm=llm, prompt=prompt, verbose=True)
 
 # Callbacks customizados
@@ -1509,10 +728,7 @@ chain.run(input="...", callbacks=[handler])
 # LangSmith (plataforma oficial)
 import os
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_API_KEY"] = "..."</code></pre>
-
-            <h3>2. Otimizando RAG</h3>
-            <pre><code># Cache de embeddings
+os.environ["LANGCHAIN_API_KEY"] = "..."</code></pre> <h3>2. Otimizando RAG</h3> <pre><code># Cache de embeddings
 from langchain.embeddings import CacheBackedEmbeddings
 from langchain.storage import LocalFileStore
 
@@ -1523,7 +739,7 @@ cached_embeddings = CacheBackedEmbeddings.from_bytes_store(
     namespace="openai_embeddings"
 )
 
-# Compressêo de contexto
+# Compressão de contexto
 from langchain.retrievers import ContextualCompressionRetriever
 from langchain.retrievers.document_compressors import LLMChainExtractor
 
@@ -1531,65 +747,12 @@ compressor = LLMChainExtractor.from_llm(llm)
 compression_retriever = ContextualCompressionRetriever(
     base_compressor=compressor,
     base_retriever=retriever
-)</code></pre>
-
-            <h3>3. Gerenciamento de Custos</h3>
-            <pre><code>from langchain.callbacks import get_openai_callback
+)</code></pre> <h3>3. Gerenciamento de Custos</h3> <pre><code>from langchain.callbacks import get_openai_callback
 
 with get_openai_callback() as cb:
     result = chain.run(input="...")
     print(f"Tokens: {cb.total_tokens}")
-    print(f"Custo: ${cb.total_cost}")</code></pre>
-        </section>
-
-        <!-- Next Steps -->
-        <section class="content-section">
-            <h2>🎯 Próximos Passos</h2>
-
-            <p>Você dominou LangChain! Agora sabe como:</p>
-            <ul>
-                <li>✓ Criar chains complexas</li>
-                <li>✓ Implementar RAG completo</li>
-                <li>✓ Construir agentes autônomos</li>
-                <li>✓ Gerenciar memória conversacional</li>
-                <li>✓ Integrar ferramentas externas</li>
-                <li>✓ Deploy de aplicações reais</li>
-            </ul>
-
-            <div class="info-box">
-                <strong>No Módulo 4</strong>, exploraremos o <strong>Agno</strong>, um framework mais recente e minimalista que oferece uma perspectiva diferente sobre a construçêo de agentes autônomos, focando na simplicidade e elegância.
-            </div>
-        </section>
-
-        <!-- Navigation -->
-        <nav class="module-navigation">
-            <a href="modulo-02.html" class="nav-button prev">
-                ← Módulo 2: Engenharia de Prompts
-            </a>
-            <a href="modulo-04.html" class="nav-button next">
-                Módulo 4: Agno →
-            </a>
-        </nav>
-
-    </main>
-
-    <!-- Footer -->
-    <footer style="background: #1e293b; color: white; padding: 3rem 0; margin-top: 4rem;">
-        <div class="container" style="text-align: center;">
-            <p style="margin-bottom: 1rem;">
-                <strong>FEA-IA 2.0</strong> - Formaçêo Completa em Engenharia de Agentes IA
-            </p>
-            <p style="font-size: 0.875rem; opacity: 0.8;">
-                📄 1.801 linhas | 18.000+ palavras | Nível Aplicaçêo
-            </p>
-            <p style="font-size: 0.875rem; opacity: 0.6; margin-top: 1rem;">
-                Desenvolvido com 💜 para a comunidade de IA
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        // Topics toggle functionality
+    print(f"Custo: ${cb.total_cost}")</code></pre> </section> <section class="content-section"> <h2>🎯 Próximos Passos</h2> <p>Você dominou LangChain! Agora sabe como:</p> <ul> <li>✓ Criar chains complexas</li> <li>✓ Implementar RAG completo</li> <li>✓ Construir agentes autônomos</li> <li>✓ Gerenciar memória conversacional</li> <li>✓ Integrar ferramentas externas</li> <li>✓ Deploy de aplicações reais</li> </ul> <div class="info-box"> <strong>No Módulo 4</strong>, exploraremos o <strong>Agno</strong>, um framework mais recente e minimalista que oferece uma perspectiva diferente sobre a construção de agentes autônomos, focando na simplicidade e elegância. </div> </section> <nav class="module-navigation"> <a href="modulo-02.html" class="nav-button prev"> ← Módulo 2: Engenharia de Prompts </a> <a href="modulo-04.html" class="nav-button next"> Módulo 4: Agno → </a> </nav> </main> <footer style="background:#1e293b;color:#fff;padding:3rem 0;margin-top:4rem"> <div class="container" style="text-align:center"> <p style="margin-bottom:1rem"> <strong>FEA-IA 2.0</strong> - Formação Completa em Engenharia de Agentes IA </p> <p style="font-size:.875rem;opacity:.8"> 📄 1.801 linhas | 18.000+ palavras | Nível Aplicação </p> <p style="font-size:.875rem;opacity:.6;margin-top:1rem"> Desenvolvido com 💜 para a comunidade de IA </p> </div> </footer> <script> // Topics toggle functionality
         const toggleButton = document.getElementById('topics-toggle');
         const topicsList = document.getElementById('topics-list');
         const topicsContainer = document.getElementById('topics-container');
@@ -1633,7 +796,45 @@ with get_openai_callback() as cb:
 
         document.querySelectorAll('section[id]').forEach(section => {
             observer.observe(section);
-        });
-    </script>
-</body>
-</html>
+        }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

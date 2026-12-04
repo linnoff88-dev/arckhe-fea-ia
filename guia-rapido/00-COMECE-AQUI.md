@@ -153,7 +153,7 @@ Cada módulo tem instruções específicas de setup no início.
 ## 📚 Materiais de Apoio
 
 ### Documentaçêo Principal
-Visêo completa do curso → [README Principal](https://github.com/linnoff88-dev/FEA-IA#readme)
+Visêo completa do curso → [README Principal](https://github.com/linnoff88-dev/arckhe-fea-ia/#readme)
 
 ### Trilhas de Aprendizado
 Escolha sua trilha → [Trilha Executivo](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/trilhas/TRILHA-EXECUTIVO.md) | [Trilha Empreendedor](https://github.com/linnoff88-dev/arckhe-fea-ia/blob/main/trilhas/TRILHA-EMPREENDEDOR.md)

@@ -3442,4 +3442,4 @@ Você completou o Módulo 6 e agora é capaz de criar sistemas robustos de agent
 
 *"A verdadeira inteligência de um agente nêo vem apenas do LLM, mas das conexões que ele pode fazer com o mundo real. O MCP é a ponte que torna isso possível."*
 
-**→ Próximo: [Módulo 7 - Deploy e Produçêo](../modulo-07/conteudo/Modulo-07-Deploy-Producao.md)**
+**→ Próximo: [Módulo 7 - Deploy e Produçêo](https://linnoff88-dev.github.io/arckhe-fea-ia/modulos/)**

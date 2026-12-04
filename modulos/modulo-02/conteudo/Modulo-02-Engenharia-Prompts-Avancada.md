@@ -6,7 +6,7 @@
 
 ---
 
-![Capa do Módulo 2](../../../imagens-conceituais/modulo2_prompt_engineering.png)
+![Capa do Módulo 2](https://linnoff88-dev.github.io/arckhe-fea-ia/)
 
 ## Ato 1: O Despertar (Continuaçêo)
 
@@ -148,7 +148,7 @@ Classifique o sentimento dos textos:
 Texto: "Este filme foi horrível."
 Sentimento: Negativo
 
-Texto: "Uma obra-prima do cARCKHÉ!"
+Texto: "Uma obra-prima do cinema!"
 Sentimento: Positivo
 
 Texto: "Achei o serviço apenas razoável."
@@ -628,7 +628,7 @@ Com modelos como GPT-4 Vision, Claude com visêo e DALL-E, podemos criar prompts
 Um astronauta solitário [SUJEITO]
 contemplando uma paisagem marciana [AÇêO]
 ao pôr do sol, com dois sóis no horizonte [CONTEXTO]
-estilo arte conceitual cARCKHÉtográfica [ESTILO]
+estilo arte conceitual cinematográfica [ESTILO]
 iluminaçêo dramática dourada e laranja [ILUMINAÇêO]
 ângulo amplo, composiçêo rule of thirds [PERSPECTIVA]
 4K, altamente detalhado, fotorrealista [QUALIDADE]

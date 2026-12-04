@@ -251,8 +251,8 @@ Ao completar esta trilha, você terá:
 
 ## 🔗 Recursos Adicionais
 
-- [Repositório Completo do Curso](https://github.com/linnoff88-dev/FEA-IA)
-- [Documentaçêo Principal](https://github.com/linnoff88-dev/FEA-IA#readme)
+- [Repositório Completo do Curso](https://github.com/linnoff88-dev/arckhe-fea-ia)
+- [Documentaçêo Principal](https://github.com/linnoff88-dev/arckhe-fea-ia#readme)
 - [Discussões da Comunidade](https://github.com/linnoff88-dev/arckhe-fea-ia/discussions)
 
 ---
